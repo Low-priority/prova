@@ -111,7 +111,7 @@ main{max-width:1180px;margin:0 auto}
 .ftog[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
 .fsticky{position:sticky;top:var(--top-h,58px);z-index:4;background:var(--bg);padding:8px 0 4px;margin:-8px 0 12px;border-bottom:1px solid var(--line)}
 </style></head><body>
-<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Pokédex</span><span class="cred">Extracted directly from Boundless Black 2 <span id="verBadge">v1.0.8</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Taking inspiration and adjusting from magickappy's guide</a></span></div>
+<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Pokédex</span><span class="cred">Extracted directly from Boundless Black 2 <span id="verBadge">v1.0.9</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Taking inspiration and adjusting from magickappy's guide</a></span></div>
 <button class="ftog" id="ftog" aria-pressed="true">Filters ▾</button><nav class="tabs"><a href="index.html" aria-current="page">Pokédex<span id="ndex"></span></a><a href="locations.html">Locations</a><a href="wild.html">Wild Pokémon</a><a href="tutors.html">Tutors & TMs</a><a href="trainers.html">Trainers</a><a href="items.html">Key Items</a><a href="venues.html">Venues</a><a href="caps.html">Level Caps</a></nav>
 <nav class="langsw" aria-label="Language"><a href="index.html" id="sw-en" aria-current="page">EN</a><a href="it.html" id="sw-it">IT</a></nav></header>
 
@@ -148,7 +148,7 @@ const IMG='https://magickappy.github.io/boundless-black-2/docs/img/',ONLINE='htt
 const UI={"groups":{"1":["Red Shards","Driftveil City","var(--red)","Red"],"2":["Blue Shards","Lentimas Town","var(--blue)","Blue"],"3":["Yellow Shards","Humilau City","var(--yellow)","Yellow"],"4":["Green Shards","Nacrene City","var(--green)","Green"],"5":["Special Tutors","Various","var(--spec)","Tutor"]},"tutorShort":"Tutor","eggShort":"Egg","eggFrom":"from {l}","none":"None.","colMove":"Move","colType":"Type","colCat":"Cat.","colPow":"Pow","colAcc":"Acc","colLv":"Lv","colCost":"Cost / Where","colTm":"TM","colShardCost":"Cost","colWhere":"Where","colWho":"Mons","stats":["HP","Atk","Def","SpA","SpD","Spe"],"hStats":"Base stats","hAbil":"Abilities","hidden":"Hidden","hEvo":"Evolution","noEvo":"Does not evolve.","phFilter":"Filter moves of {n}…","sameNote":"TM and Egg moves match {l}; Level-up and Move Tutor data are read directly for this form.","hLv":"Level-up moves","hTut":"Move Tutors · Shards & Special","hTm":"TMs and HMs","hEgg":"Egg Moves","hWhere":"Where","seasons":["Spring","Summer","Autumn","Winter"],"noWhere":"Not found in the wild (obtain via evolution, breeding, or trade from its evolution line).","johtoTag":"Johto","postLgTag":"Post-League","unobTag":"Unavailable"};
 const LANG="en",PAGE="dex";
 const e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-let manifest={version:'1.0.8',buildHash:'dev'},hasManifest=false;
+let manifest={version:'1.0.9',buildHash:'dev'},hasManifest=false;
 try{
  const mr=await fetch('./data/manifest.json',{cache:'no-store'});
  if(mr.ok){manifest=await mr.json();hasManifest=true;}

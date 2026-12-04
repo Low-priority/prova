@@ -45,7 +45,7 @@ main{max-width:780px;margin:0 auto}
 .chip[aria-pressed="true"]{background:var(--fill);color:#fff;opacity:1}
 .cards{display:flex;flex-direction:column;gap:16px}
 .empty{color:var(--muted);font-weight:600;padding:24px 4px}</style></head><body>
-<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Level Caps</span><span class="cred">Extracted directly from Boundless Black 2 <span id="verBadge">v1.0.8</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Taking inspiration and adjusting from magickappy's guide</a></span></div>
+<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Level Caps</span><span class="cred">Extracted directly from Boundless Black 2 <span id="verBadge">v1.0.9</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Taking inspiration and adjusting from magickappy's guide</a></span></div>
 <nav class="tabs"><a href="index.html">Pokédex</a><a href="locations.html">Locations</a><a href="wild.html">Wild Pokémon</a><a href="tutors.html">Tutors & TMs</a><a href="trainers.html">Trainers</a><a href="items.html">Key Items</a><a href="venues.html">Venues</a><a href="caps.html" aria-current="page">Level Caps</a></nav>
 <nav class="langsw" aria-label="Language"><a href="caps.html" aria-current="page">EN</a><a href="caps_it.html">IT</a></nav></header>
 
@@ -67,7 +67,7 @@ const TR="trainers.html";
 const UI={trBtn:"Trainers →",all:"All",cardTitle:"Progression Level Caps",noCap:"No cap",empty:"No level caps found."};
 const LANG="en",PAGE="caps";
 const e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-let manifest={version:'1.0.8',buildHash:'dev'},hasManifest=false;
+let manifest={version:'1.0.9',buildHash:'dev'},hasManifest=false;
 try{
  const mr=await fetch('./data/manifest.json',{cache:'no-store'});
  if(mr.ok){manifest=await mr.json();hasManifest=true;}

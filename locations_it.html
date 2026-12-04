@@ -161,7 +161,7 @@ body.lay-wide .party-grid{grid-template-columns:repeat(auto-fill,minmax(min(220p
 .stbl td.natp{color:#6ee7a0}
 .stbl td.natm{color:#ff948a}</style><script src="i18n.js"></script>
 </head><body>
-<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Luoghi</span><span class="cred">Estratto direttamente da Boundless Black 2 <span id="verBadge">v1.0.8</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Prendendo ispirazione e adattando dalla guida di magickappy</a></span></div>
+<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Luoghi</span><span class="cred">Estratto direttamente da Boundless Black 2 <span id="verBadge">v1.0.9</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Prendendo ispirazione e adattando dalla guida di magickappy</a></span></div>
 <button class="ftog" id="ftog" aria-pressed="true">Filtri ▾</button><nav class="tabs"><a href="it.html">Pokédex</a><a href="locations_it.html" aria-current="page">Luoghi</a><a href="wild_it.html">Selvatici</a><a href="tutors_it.html">Tutor & MT/MN</a><a href="trainers_it.html">Allenatori</a><a href="items_it.html">Strumenti Chiave</a><a href="venues_it.html">Arene & Tornei</a><a href="caps_it.html">Level Cap</a></nav>
 <nav class="langsw" aria-label="Language"><a href="locations.html">EN</a><a href="locations_it.html" aria-current="page">IT</a></nav></header>
 
@@ -201,7 +201,7 @@ const UI={"map":"Mappa Wiki","hWild":"Selvatici · Regali & Scambi","hLeg":"Legg
 const ALL_LBL="Tutte",HA_TITLE="Abilità Nascosta";
 const LANG="it",PAGE="locations";
 const e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-let manifest={version:'1.0.8',buildHash:'dev'},hasManifest=false;
+let manifest={version:'1.0.9',buildHash:'dev'},hasManifest=false;
 try{
  const mr=await fetch('./data/manifest.json',{cache:'no-store'});
  if(mr.ok){manifest=await mr.json();hasManifest=true;}

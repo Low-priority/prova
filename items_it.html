@@ -60,7 +60,7 @@ main{max-width:1180px;margin:0 auto}
 .fsticky{position:sticky;top:var(--top-h,58px);z-index:4;background:var(--bg);padding:8px 0 4px;margin:-8px 0 12px;border-bottom:1px solid var(--line)}
 </style><script src="i18n.js"></script>
 </head><body>
-<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Strumenti Chiave</span><span class="cred">Estratto direttamente da Boundless Black 2 <span id="verBadge">v1.0.8</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Prendendo ispirazione e adattando dalla guida di magickappy</a></span></div>
+<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Strumenti Chiave</span><span class="cred">Estratto direttamente da Boundless Black 2 <span id="verBadge">v1.0.9</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Prendendo ispirazione e adattando dalla guida di magickappy</a></span></div>
 <button class="ftog" id="ftog" aria-pressed="true">Filtri ▾</button><nav class="tabs"><a href="it.html">Pokédex</a><a href="locations_it.html">Luoghi</a><a href="wild_it.html">Selvatici</a><a href="tutors_it.html">Tutor & MT/MN</a><a href="trainers_it.html">Allenatori</a><a href="items_it.html" aria-current="page">Strumenti Chiave</a><a href="venues_it.html">Arene & Tornei</a><a href="caps_it.html">Level Cap</a></nav>
 <nav class="langsw" aria-label="Language"><a href="items.html">EN</a><a href="items_it.html" aria-current="page">IT</a></nav></header>
 
@@ -101,7 +101,7 @@ const IMG='https://magickappy.github.io/boundless-black-2/docs/img/',ONLINE='htt
 const UI={"acq":{"shop":"Acquistabile","bp":"Punti Lotta (PL)","coins":"Gettoni","shards":"Cocci","lotto":"Lotteria"},"empty":"Nessuno strumento trovato con i filtri attuali."};
 const LANG="it",PAGE="items";
 const e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-let manifest={version:'1.0.8',buildHash:'dev'},hasManifest=false;
+let manifest={version:'1.0.9',buildHash:'dev'},hasManifest=false;
 try{
  const mr=await fetch('./data/manifest.json',{cache:'no-store'});
  if(mr.ok){manifest=await mr.json();hasManifest=true;}

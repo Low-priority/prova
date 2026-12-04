@@ -59,7 +59,7 @@ main{max-width:1180px;margin:0 auto}
 .ftog[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
 .fsticky{position:sticky;top:var(--top-h,58px);z-index:4;background:var(--bg);padding:8px 0 4px;margin:-8px 0 12px;border-bottom:1px solid var(--line)}
 </style></head><body>
-<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Key Items</span><span class="cred">Extracted directly from Boundless Black 2 <span id="verBadge">v1.0.8</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Taking inspiration and adjusting from magickappy's guide</a></span></div>
+<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Key Items</span><span class="cred">Extracted directly from Boundless Black 2 <span id="verBadge">v1.0.9</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Taking inspiration and adjusting from magickappy's guide</a></span></div>
 <button class="ftog" id="ftog" aria-pressed="true">Filters ▾</button><nav class="tabs"><a href="index.html">Pokédex</a><a href="locations.html">Locations</a><a href="wild.html">Wild Pokémon</a><a href="tutors.html">Tutors & TMs</a><a href="trainers.html">Trainers</a><a href="items.html" aria-current="page">Key Items</a><a href="venues.html">Venues</a><a href="caps.html">Level Caps</a></nav>
 <nav class="langsw" aria-label="Language"><a href="items.html" aria-current="page">EN</a><a href="items_it.html">IT</a></nav></header>
 
@@ -100,7 +100,7 @@ const IMG='https://magickappy.github.io/boundless-black-2/docs/img/',ONLINE='htt
 const UI={"acq":{"shop":"Purchasable","bp":"Points (BP)","coins":"Coins","shards":"Shards","lotto":"Lottery"},"empty":"No items match the current filter."};
 const LANG="en",PAGE="items";
 const e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-let manifest={version:'1.0.8',buildHash:'dev'},hasManifest=false;
+let manifest={version:'1.0.9',buildHash:'dev'},hasManifest=false;
 try{
  const mr=await fetch('./data/manifest.json',{cache:'no-store'});
  if(mr.ok){manifest=await mr.json();hasManifest=true;}
