@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundless Black 2: Pokédex (IT)</title>
+<meta name="theme-color" content="#5aa9ff">
+<style>
+:root{color-scheme:dark;
+ --bg:#15171c;--card:#1f232b;--ink:#e6e8ec;--muted:#9aa3b2;--line:#2e3440;--head:#262b35;--head-ink:#f2f4f7;
+ --bar:#15171c;--bar-ink:#e6e8ec;--soft:#262b34;--pic:#2a2f38;--accent:#5aa9ff;--fill:#2b6cd4;
+ --common:#1f3d2c;--common-ink:#a8e6bf;--rare:#45361a;--rare-ink:#f0d49a;--very-rare:#4a2422;--very-rare-ink:#f5bdb3;
+ --red:#e5484d;--blue:#3e8ef7;--yellow:#f5c400;--green:#30a46c;--spec:#a15ef0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);padding:20px 16px 40px;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:-20px -16px 16px;padding:12px 16px;background:var(--bar);border-bottom:1px solid var(--line)}
+.brand{margin-right:auto;display:flex;flex-direction:column;gap:2px}
+.brand .hack{font-weight:800;font-size:18px;color:var(--ink)}
+.brand .cred{font-size:12px;color:var(--muted)}
+.brand .cred a{color:var(--accent);text-decoration:none;font-weight:700}
+.brand .cred a:hover{text-decoration:underline}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px;flex-wrap:wrap}
+.tabs button,.tabs a{all:unset;cursor:pointer;padding:6px 11px;border-radius:9px;font-weight:700;font-size:13px;color:var(--ink);opacity:.8;white-space:nowrap}
+.tabs button:hover,.tabs a:hover{opacity:1}
+.tabs button[aria-selected="true"],.tabs a[aria-current="page"]{background:var(--fill);color:#fff;opacity:1}
+.tabs span{font-size:12px;opacity:.75;margin-left:5px}
+.langsw{display:flex;gap:3px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px}
+.langsw a{text-decoration:none;padding:6px 11px;border-radius:8px;font-weight:800;font-size:13px;color:var(--ink);opacity:.75;white-space:nowrap}
+.langsw a:hover{opacity:1}
+.langsw a[aria-current="page"]{background:var(--fill);color:#fff;opacity:1}
+main{max-width:1180px;margin:0 auto}
+.dexbar{display:flex;flex-wrap:wrap;gap:8px 12px;padding:0 0 10px;align-items:center}
+.dexbar input{flex:1 1 240px;max-width:380px;font:inherit;font-size:15px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px;flex-wrap:wrap}
+.chips span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin:0 6px;align-self:center}
+.chip{all:unset;cursor:pointer;padding:5px 11px;border-radius:9px;font-weight:700;font-size:13px;opacity:.8}
+.chip[aria-pressed="true"]{background:var(--fill);color:#fff;opacity:1}
+.note{color:var(--muted);font-size:13px;margin:0 0 10px;line-height:1.45}
+.note b{color:var(--ink)}
+.dextable{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dextable>thead th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:8px 6px;background:var(--head);cursor:default;white-space:nowrap}
+.dextable th[data-sort]{cursor:pointer}
+.dextable th[aria-sort]{color:var(--ink)}
+.dextable>tbody>tr>td{padding:2px 6px;border-top:1px solid var(--line);vertical-align:middle}
+.dextable tbody tr[data-k]{cursor:pointer}
+.dextable tbody tr[data-k]:hover,.dextable tbody tr[aria-expanded="true"]{background:var(--soft)}
+.dno{color:var(--muted);font-variant-numeric:tabular-nums;width:3.5em}
+.dic{width:56px;height:44px;text-align:center}
+.dic img{image-rendering:pixelated;max-width:52px;max-height:40px;object-fit:contain;vertical-align:middle}
+.dnm{font-weight:700}
+.dnm small,.dexd .dtag{margin-left:6px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:999px;background:var(--rare);color:var(--rare-ink)}
+.type{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:var(--t);padding:1px 6px;border-radius:999px;margin:1px 0;text-shadow:0 1px 0 rgb(0 0 0/.25)}
+.dst,.dbs{text-align:right;font-variant-numeric:tabular-nums;width:3.2em}
+.dbs{font-weight:800}
+.how{white-space:normal}
+.b{display:inline-block;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;margin:1px 2px 1px 0;background:var(--soft);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.b.lv{background:var(--common);color:var(--common-ink);border-color:transparent}
+.b.tm{background:#22324a;color:#a9cdfa;border-color:transparent}
+.b.post{background:var(--rare);color:var(--rare-ink);border-color:transparent;font-size:10px;margin-left:4px}
+.b.unob{background:var(--very-rare);color:var(--very-rare-ink);border-color:var(--red);font-size:10px;margin-left:4px}
+.b.egg{background:var(--rare);color:var(--rare-ink);border-color:transparent}
+.b.g1{background:var(--red);color:#fff;border-color:transparent}
+.b.g2{background:var(--blue);color:#fff;border-color:transparent}
+.b.g3{background:var(--yellow);color:#222;border-color:transparent}
+.b.g4{background:var(--green);color:#fff;border-color:transparent}
+.b.g5{background:var(--spec);color:#fff;border-color:transparent}
+.dexd>td{padding:0;cursor:default;max-width:1px}
+.dexd .dbox{padding:14px 16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px 24px;background:var(--bg)}
+.dbox h4{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.dbox h4 i{font-style:normal;color:var(--ink);margin-left:4px}
+.dbox section{min-width:0}
+.dbox .wide{grid-column:1/-1}
+.dbars{display:grid;grid-template-columns:auto auto 1fr;gap:3px 8px;align-items:center;font-size:13px}
+.dbars b{font-variant-numeric:tabular-nums;text-align:right}
+.dbars i{display:block;height:8px;border-radius:4px;background:var(--accent)}
+.dabil p{margin:0 0 6px;font-size:13px}
+.dabil b{display:block;font-size:14px}
+.dabil span{color:var(--muted)}
+.devo{list-style:none;margin:0;padding:0;font-size:13px}
+.devo li{padding:2px 0}
+.devo a,.dsame a{color:var(--accent);text-decoration:none;font-weight:700}
+.devo a[aria-current]{color:var(--ink)}
+.devo span{color:var(--muted)}
+.mfilter{width:100%;max-width:340px;font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.dscroll{overflow-x:auto}
+.dmoves{width:100%;max-width:860px;border-collapse:collapse;font-size:13px}
+.dmoves td,.dmoves th{padding:3px 8px 3px 0;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.dmoves th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dmoves td.n{text-align:right;font-variant-numeric:tabular-nums}
+.dmoves .type{font-size:9px}
+.dmoves tr.hit td{background:#2b3b55}
+.dmoves tr.unob-row td{color:var(--very-rare-ink);background:rgba(229,72,77,.12)}
+.dsame,.empty{margin:0;font-size:13px;color:var(--muted)}
+.dwhere{list-style:none;margin:0;padding:0;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.dwhere li{padding:5px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);line-height:1.45}
+.dwhere b{color:var(--ink)}
+.dwhere .wsep{color:var(--muted);margin:0 5px}
+.dwhere .wmeth{color:var(--ink)}
+.dwhere .wmeta{color:var(--muted);font-size:12px}
+.dwhere .type{margin-left:4px;vertical-align:1px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tcard h2{margin:0;padding:12px 16px;background:var(--head);font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.tcard h2 .dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.tcard h2 small{margin-left:auto;font-size:12px;color:var(--muted);font-weight:700}
+.tcard .dmoves{margin:6px 12px 12px;width:calc(100% - 24px)}
+.tcard .dmoves td a{color:var(--ink);text-decoration:none;font-weight:700}
+.tcard .dmoves td a:hover{color:var(--accent)}
+@media (max-width:720px){.dextable .dst,.dno{display:none}.dexd .dbox{padding:12px 10px 16px}.dnm{overflow-wrap:anywhere}.dmoves{width:max-content;min-width:100%}}
+.ftog{all:unset;cursor:pointer;padding:6px 13px;border-radius:11px;font-weight:800;font-size:13px;background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.ftog:hover{border-color:var(--accent)}
+.ftog[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
+.fsticky{position:sticky;top:var(--top-h,58px);z-index:4;background:var(--bg);padding:8px 0 4px;margin:-8px 0 12px;border-bottom:1px solid var(--line)}
+</style><script src="i18n.js"></script>
+</head><body>
+<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Pokédex</span><span class="cred">Estratto direttamente da Boundless Black 2 <span id="verBadge">v1.0.8</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Prendendo ispirazione e adattando dalla guida di magickappy</a></span></div>
+<button class="ftog" id="ftog" aria-pressed="true">Filtri ▾</button><nav class="tabs"><a href="it.html" aria-current="page">Pokédex<span id="ndex"></span></a><a href="locations_it.html">Luoghi</a><a href="wild_it.html">Selvatici</a><a href="tutors_it.html">Tutor & MT/MN</a><a href="trainers_it.html">Allenatori</a><a href="items_it.html">Strumenti Chiave</a><a href="venues_it.html">Arene & Tornei</a><a href="caps_it.html">Level Cap</a></nav>
+<nav class="langsw" aria-label="Language"><a href="index.html" id="sw-en">EN</a><a href="it.html" id="sw-it" aria-current="page">IT</a></nav></header>
+
+<main id="dex">
+<div class="fsticky" id="fsticky">
+<div class="dexbar">
+ <input type="search" id="q" placeholder="Cerca Pokémon, tipo o abilità…" autocomplete="off">
+ <input type="search" id="mq" list="movelist" placeholder="Cerca mossa (es. Privazione, Terremoto)…" autocomplete="off">
+ <datalist id="movelist"></datalist>
+ <div class="chips" id="src"><span>Fonte</span>
+  <button class="chip" data-s="all" aria-pressed="true">Tutte</button>
+  <button class="chip" data-s="lv" aria-pressed="false">Livello</button>
+  <button class="chip" data-s="tut" aria-pressed="false">Cocci / Tutor</button>
+  <button class="chip" data-s="tm" aria-pressed="false">MT / MN</button>
+  <button class="chip" data-s="egg" aria-pressed="false">Uova</button>
+  <button class="chip" data-s="where" aria-pressed="false">Cattura</button>
+ </div>
+</div>
+</div>
+<table class="dextable"><thead><tr>
+ <th class="dno" data-sort="d">N.</th><th></th><th data-sort="n">Nome</th><th>Tipo</th>
+ <th id="hhow" hidden>Come la impara</th>
+ <th class="dst" data-sort="0">PS</th><th class="dst" data-sort="1">Att</th><th class="dst" data-sort="2">Dif</th>
+ <th class="dst" data-sort="3">Att.Sp</th><th class="dst" data-sort="4">Dif.Sp</th><th class="dst" data-sort="5">Vel</th>
+ <th class="dbs" data-sort="b">Totale</th>
+</tr></thead><tbody id="tb"></tbody></table>
+</main>
+
+<main id="tut" hidden><div class="tgrid" id="tgrid"></div></main>
+
+<script>
+(async function initPage(){
+const IMG='https://magickappy.github.io/boundless-black-2/docs/img/',ONLINE='https://magickappy.github.io/boundless-black-2/docs/img/';
+const UI={"groups":{"1":["Cocci Rossi","Libecciopoli","var(--red)","Rossi"],"2":["Cocci Blu","Lentopoli","var(--blue)","Blu"],"3":["Cocci Gialli","Grecalopoli","var(--yellow)","Gialli"],"4":["Cocci Verdi","Zefiropoli","var(--green)","Verdi"],"5":["Tutor Speciali","Varie","var(--spec)","Tutor"]},"tutorShort":"Tutor","eggShort":"Uovo","eggFrom":"da {l}","none":"Nessuna.","colMove":"Mossa","colType":"Tipo","colCat":"Cat.","colPow":"Pot","colAcc":"Prec","colLv":"Liv","colCost":"Costo / Dove","colTm":"MT","colShardCost":"Costo","colWhere":"Dove","colWho":"Chi","stats":["PS","Att","Dif","Att.Sp","Dif.Sp","Vel"],"hStats":"Statistiche base","hAbil":"Abilità","hidden":"Nascosta","hEvo":"Evoluzione","noEvo":"Non si evolve.","phFilter":"Filtra le mosse di {n}…","sameNote":"MT e mosse uovo uguali a {l}; livello e Move Tutor letti direttamente per questa forma.","hLv":"Mosse per livello","hTut":"Move Tutor · Cocci e Speciali","hTm":"MT e MN","hEgg":"Mosse Uovo","hWhere":"Dove","seasons":["Primavera","Estate","Autunno","Inverno"],"noWhere":"Non catturabile allo stato selvatico (ottienilo tramite evoluzione o uovo dalla sua linea evolutiva).","johtoTag":"Johto","postLgTag":"Post-Lega","unobTag":"Non ottenibile"};
+const LANG="it",PAGE="dex";
+const e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let manifest={version:'1.0.8',buildHash:'dev'},hasManifest=false;
+try{
+ const mr=await fetch('./data/manifest.json',{cache:'no-store'});
+ if(mr.ok){manifest=await mr.json();hasManifest=true;}
+}catch(err){}
+const vb=document.getElementById('verBadge');
+if(vb&&manifest&&manifest.version)vb.textContent='v'+String(manifest.version).replace(/^v/i,'');
+let D;
+try{
+ const V=encodeURIComponent(manifest.buildHash||manifest.version||'1.0.8');
+ const dr=await fetch(`./data/en/${PAGE}.json?v=${V}`);
+ if(!dr.ok)throw new Error('HTTP '+dr.status);
+ D=await dr.json();
+ if(LANG!=='en'){
+  const tr=await fetch(`./data/i18n/${LANG}.json?v=${V}`);
+  if(!tr.ok)throw new Error('i18n HTTP '+tr.status);
+  D=BB2I18N.translatePage(PAGE,D,await tr.json()).data;
+ }
+ if(!hasManifest&&vb&&D&&D.version)vb.textContent='v'+String(D.version).replace(/^v/i,'');
+}catch(err){
+ const box=document.getElementById("dex");
+ if(box)box.innerHTML=`<p class="empty">Serve questa cartella tramite un server HTTP o GitHub Pages per caricare data/*.json.<br><small>${e(err&&err.message?err.message:String(err))}</small></p>`;
+ return;
+}
+function buildTutorGroups(D,UI){
+ const G={},order=[];
+ if(Array.isArray(D.tutorGroups)&&D.tutorGroups.length){
+  for(const tg of D.tutorGroups){
+   const id=String(tg.id);
+   G[id]={id,name:tg.name||('Tutor '+id),loc:tg.loc||tg.location||'',color:tg.color||'var(--spec)',currency:tg.currency||''};
+   order.push(id);
+  }
+ }else{
+  for(const [k,v] of Object.entries(UI.groups)){
+   G[k]={id:k,name:v[0],loc:v[1],color:v[2],currency:v[3]};
+   order.push(k);
+  }
+ }
+ return {G,order};
+}
+const T=D.types,C=D.colours,M=D.moves;
+const {G}=buildTutorGroups(D,UI);
+const POST=new Set(D.postTms||[]),UNOB=new Set(D.unobTms||[]);
+const chip=t=>`<span class="type" style="--t:${C[t]}">${T[t]}</span>`;
+const ab=a=>D.abilities[a]||['?',''];
+const by={};D.mons.forEach(m=>by[m.k]=m);
+const mname=id=>M[id]?M[id][0]:'#'+id;
+const getGi=g=>G[String(g)]||{id:String(g),name:'Tutor '+g,loc:'',color:'var(--spec)',currency:UI.tutorShort};
+const isShardCost=(c,gi)=>c!==''&&c!=null&&!isNaN(Number(c))&&!!gi.currency&&gi.currency!==UI.tutorShort;
+/* pre-evolution egg moves inheritance */
+const parentOf={};(D.edges||[]).forEach(([a,b])=>{if(!parentOf[b])parentOf[b]=a});
+function resolveEgg(m){if(m.egg&&m.egg.length)return [m.egg,null];let cur=m.k,seen=new Set([cur]);
+ while(parentOf[cur]&&!seen.has(parentOf[cur])){cur=parentOf[cur];seen.add(cur);const p=by[cur];if(p&&p.egg&&p.egg.length)return [p.egg,cur]}
+ return [[],null]}
+/* learn index */
+const learn={};
+D.mons.forEach(m=>{const L=new Map();const add=(id,src,label,g)=>{if(!L.has(id))L.set(id,[]);L.get(id).push([src,label,g])};
+ (m.lv||[]).forEach(([l,id])=>add(id,'lv',l?'Lv '+l:'Evo'));
+ (m.tut||[]).forEach(([g,c,id])=>{const gi=getGi(g);const lbl=isShardCost(c,gi)?`${c} ${gi.currency}`:(gi.currency||UI.tutorShort);add(id,'tut',lbl,'g'+g)});
+ (m.tm||[]).forEach(([n,id])=>add(id,'tm',n,UNOB.has(n)?'unob':null));
+ const [eggs]=resolveEgg(m);
+ eggs.forEach(id=>add(id,'egg',UI.eggShort));
+ learn[m.k]=L});
+function badge(src,label,g){const cls=g||(src==='tut'?'g5':src);const gi=(g&&g.startsWith('g'))?G[g.slice(1)]:null;const st=(gi&&!(+gi.id>=1&&+gi.id<=5))?` style="background:${e(gi.color)};color:#fff;border-color:transparent"`:'';return `<span class="b ${cls}"${st}>${e(label)}</span>`}
+/* move autocomplete (supports EN aliases on IT version!) */
+const used=new Set();D.mons.forEach(m=>learn[m.k].forEach((v,id)=>used.add(id)));
+const names=[...used].filter(id=>M[id]).sort((a,b)=>mname(a).localeCompare(mname(b)));
+const byName={};
+names.forEach(id=>{const v=M[id];byName[v[0].toLowerCase()]=id;if(v[6])byName[v[6].toLowerCase()]=id});
+document.getElementById('movelist').innerHTML=names.map(id=>`<option value="${e(mname(id))}">`).join('');
+/* table */
+const tb=document.getElementById('tb');
+tb.innerHTML=D.mons.map(m=>{const [img,w,h,tag]=m.i;const t=m.t.map(chip).join(' ');
+ const tot=m.s.reduce((a,b)=>a+b,0);
+ const qParts=[m.n,...m.t.map(x=>T[x]),...(D.typesEn?m.t.map(x=>D.typesEn[x]):[]),
+  ...[...m.a,m.h||0].filter(Boolean).flatMap(a=>{const x=ab(a);return x[2]?[x[0],x[2]]:[x[0]]})];
+ const rq=qParts.join(' ').toLowerCase();
+ return `<tr data-k="${m.k}" data-q="${e(rq)}"><td class="dno">${String(m.d).padStart(3,'0')}</td><td class="dic">${img?`<img loading="lazy" src="${IMG}${img}" onerror="this.onerror=null;this.src='${ONLINE}${img}'" width="${w}" height="${h}" alt="">`:''}</td><td class="dnm">${e(m.n)}${tag?'<small>'+tag+'</small>':''}</td><td class="dty">${t}</td><td class="how" hidden></td>`+
+  m.s.map(v=>`<td class="dst">${v}</td>`).join('')+`<td class="dbs">${tot}</td></tr>`}).join('');
+document.getElementById('ndex').textContent=D.mons.length;
+const q=document.getElementById('q'),mq=document.getElementById('mq'),hhow=document.getElementById('hhow');
+let src='all',curMove=null;
+function apply(){close();const w=q.value.trim().toLowerCase();curMove=byName[mq.value.trim().toLowerCase()]||null;
+ hhow.hidden=!curMove;
+ tb.querySelectorAll('tr[data-k]').forEach(r=>{const L=learn[r.dataset.k];let ok=!w||r.dataset.q.includes(w);const how=r.querySelector('.how');
+  if(curMove!=null){const ways=(L.get(curMove)||[]).filter(x=>src==='all'||src==='where'||x[0]===src);ok=ok&&ways.length>0;how.hidden=false;
+   how.innerHTML=ways.map(x=>badge(x[0],x[1],x[2])).join('')}else how.hidden=true;
+  r.hidden=!ok})}
+q.addEventListener('input',apply);mq.addEventListener('input',apply);
+document.getElementById('src').addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(!b)return;src=b.dataset.s;
+ document.querySelectorAll('#src [data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
+/* details */
+function table(rows,head){if(!rows.length)return `<p class="empty">${UI.none}</p>`;
+ return `<div class="dscroll"><table class="dmoves"><tr><th>${head}</th><th>${UI.colMove}</th><th>${UI.colType}</th><th>${UI.colCat}</th><th class="n">${UI.colPow}</th><th class="n">${UI.colAcc}</th><th class="n">PP</th></tr>`+
+ rows.map(([cell,id,cls])=>{const v=M[id];if(!v)return '';
+  const mf=(v[0]+(v[6]?' '+v[6]:'')).toLowerCase();
+  const rcls=[id===curMove?'hit':'',cls||''].filter(Boolean).join(' ');
+  return `<tr data-m="${e(mf)}"${rcls?' class="'+rcls+'"':''}><td>${cell}</td><td>${e(v[0])}</td><td>${chip(v[1])}</td><td>${D.cats[v[2]]||''}</td><td class="n">${v[3]||'—'}</td><td class="n">${v[4]&&v[4]<=100?v[4]:'—'}</td><td class="n">${v[5]}</td></tr>`}).join('')+'</table></div>'}
+function family(k){const seen=new Set([k]),todo=[k];
+ while(todo.length){const x=todo.pop();D.edges.forEach(([a,b])=>{const y=a===x?b:b===x?a:null;if(y&&!seen.has(y)){seen.add(y);todo.push(y)}})}
+ return D.edges.filter(([a])=>seen.has(a))}
+const link=(k,cur)=>`<a href="#dex/${k}" data-dex="${k}"${k===cur?' aria-current="true"':''}>${e(by[k]?by[k].n:k)}</a>`;
+function details(m){
+ const S=UI.stats,max=Math.max(180,...m.s);
+ let h=`<section><h4>${UI.hStats} · ${m.s.reduce((a,b)=>a+b,0)}</h4><div class="dbars">`+m.s.map((v,i)=>`<span>${S[i]}</span><b>${v}</b><i style="width:${v/max*100}%"></i>`).join('')+'</div></section>';
+ h+=`<section class="dabil"><h4>${UI.hAbil}</h4>`+m.a.map(a=>`<p><b>${e(ab(a)[0])}</b><span>${e(ab(a)[1])}</span></p>`).join('')+
+  (m.h?`<p><b>${e(ab(m.h)[0])} <small class="dtag">${UI.hidden}</small></b><span>${e(ab(m.h)[1])}</span></p>`:'')+'</section>';
+ const f=family(m.k);
+ h+=`<section><h4>${UI.hEvo}</h4>`+(f.length?`<ul class="devo">`+f.map(([a,b,how])=>`<li>${link(a,m.k)} → ${link(b,m.k)} <span>${e(how)}</span></li>`).join('')+'</ul>':`<p class="dsame">${UI.noEvo}</p>`)+'</section>';
+ if(src!=='where')h+=`<section class="wide"><input class="mfilter" type="search" placeholder="${e(UI.phFilter.replace('{n}',m.n))}"></section>`;
+ if(m.same&&src!=='where')h+=`<section class="wide"><p class="dsame">${UI.sameNote.replace('{l}',link(m.same,m.k))}</p></section>`;
+ const show=s=>src==='all'||src===s;
+ if(show('lv'))h+=`<section class="wide"><h4>${UI.hLv}<i>${m.lv.length}</i></h4>${table(m.lv.map(([l,id])=>[l||'Evo',id]),UI.colLv)}</section>`;
+ if(show('tut')){const tut=(m.tut||[]).slice().sort((a,b)=>a[0]-b[0]||(+a[1]||0)-(+b[1]||0));
+  h+=`<section class="wide"><h4>${UI.hTut}<i>${tut.length}</i></h4>${table(tut.map(([g,c,id])=>{
+   const gi=getGi(g),st=(+g>=1&&+g<=5)?'':` style="background:${e(gi.color)};color:#fff;border-color:transparent"`;
+   const cell=isShardCost(c,gi)?`<span class="b g${e(g)}"${st}>${e(c)} ${e(gi.currency)}</span> <span class="dsame">${e(gi.loc)}</span>`:`<span class="b g${e(g)}"${st}>${e(gi.currency||UI.tutorShort)}</span> <span class="dsame">${e(c||gi.loc)}</span>`;
+   return [cell,id];
+  }),UI.colCost)}</section>`}
+ if(show('tm'))h+=`<section class="wide"><h4>${UI.hTm}<i>${(m.tm||[]).length}</i></h4>${table((m.tm||[]).map(([n,id])=>{
+  const isU=UNOB.has(n),isP=POST.has(n);
+  const pLbl=n==='HM07'?UI.postLgTag:UI.johtoTag;
+  const tag=isU?`<span class="b unob">${UI.unobTag}</span>`:isP?`<span class="b post">${pLbl}</span>`:'';
+  return [n+tag,id,isU?'unob-row':'']}),UI.colTm)}</section>`;
+ if(show('egg')){const [eggs,eggFrom]=resolveEgg(m);
+  const eggNote=eggFrom?` <span class="dsame">(${UI.eggFrom.replace('{l}',link(eggFrom,m.k))})</span>`:'';
+  h+=`<section class="wide"><h4>${UI.hEgg}<i>${eggs.length}</i>${eggNote}</h4>${table(eggs.map(id=>['',id]),'')}</section>`}
+ if(show('where')){const wl=m.w||[],SC=['#3fa129','#e62829','#ff8000','#3dcef3'];
+  h+=`<section class="wide"><h4>${UI.hWhere}<i>${wl.length}</i></h4>`+(wl.length?`<ul class="dwhere">`+wl.map(([pl,ms,sm])=>{
+   let sp='';if(sm&&sm!==15)for(let i=0;i<4;i++)if(sm&(1<<i))sp+=`<span class="type" style="--t:${SC[i]}">${UI.seasons[i]}</span>`;
+   const parts=ms.map(([mt,od,lv])=>{const meta=[od,lv].filter(Boolean).join(', ');return `<span class="wmeth">${e(mt)}</span>`+(meta?` <span class="wmeta">(${e(meta)})</span>`:'')}).join('<span class="wsep">·</span>');
+   return `<li><b>${e(pl)}</b>${sp}<span class="wsep">:</span>${parts}</li>`}).join('')+'</ul>':`<p class="empty">${UI.noWhere}</p>`)+'</section>'}
+ return h}
+function close(){tb.querySelectorAll('.dexd').forEach(x=>x.remove());tb.querySelectorAll('[aria-expanded]').forEach(x=>x.removeAttribute('aria-expanded'))}
+function open(k,scroll){const r=tb.querySelector(`tr[data-k="${k}"]`);if(!r)return;const was=r.getAttribute('aria-expanded');close();if(was&&!scroll)return;
+ r.hidden=false;r.setAttribute('aria-expanded','true');const d=document.createElement('tr');d.className='dexd';
+ d.innerHTML=`<td colspan="12"><div class="dbox">${details(by[k])}</div></td>`;r.after(d);
+ const mf=d.querySelector('.mfilter');if(mf)mf.addEventListener('input',ev=>{const w=ev.target.value.trim().toLowerCase();d.querySelectorAll('tr[data-m]').forEach(x=>x.hidden=!!w&&!x.dataset.m.includes(w))});
+ history.replaceState(null,'','#dex/'+k);if(scroll){const top=document.querySelector('.topbar');scrollTo(0,r.getBoundingClientRect().top+scrollY-top.offsetHeight-8)}}
+tb.addEventListener('click',ev=>{const a=ev.target.closest('[data-dex]');if(a){ev.preventDefault();q.value='';mq.value='';apply();return open(a.dataset.dex,true)}
+ if(ev.target.closest('.dexd'))return;const r=ev.target.closest('tr[data-k]');if(r)open(r.dataset.k,false)});
+/* sorting */
+let key='d',dir=1;
+document.querySelectorAll('.dextable th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.sort;dir=k===key?-dir:(k==='d'||k==='n'?1:-1);key=k;close();
+ document.querySelectorAll('.dextable th').forEach(x=>x.removeAttribute('aria-sort'));th.setAttribute('aria-sort',dir>0?'ascending':'descending');
+ const val=r=>{const m=by[r.dataset.k];return k==='d'?m.d:k==='n'?m.n:k==='b'?m.s.reduce((a,b)=>a+b,0):m.s[+k]};
+ const rows=[...tb.querySelectorAll('tr[data-k]')],order=new Map(rows.map((r,i)=>[r,i]));
+ rows.sort((a,b)=>{const x=val(a),y=val(b);return (x<y?-1:x>y?1:order.get(a)-order.get(b))*dir}).forEach(r=>tb.appendChild(r))}));
+const hm=location.hash.match(/^#dex\/(.+)$/);if(hm&&by[hm[1]])open(hm[1],true);
+const mm=location.hash.match(/^#move\/([^&]+)(?:&src=(tut|tm|lv|egg|all))?$/);
+if(mm){q.value='';mq.value=decodeURIComponent(mm[1]);const sc=mm[2]||'all';const cb=document.querySelector(`#src [data-s="${sc}"]`);if(cb)cb.click();else apply()}
+document.querySelectorAll('.langsw a').forEach(a=>a.addEventListener('click',()=>{if(location.hash&&!a.getAttribute('aria-current'))a.href=a.getAttribute('href').split('#')[0]+location.hash}));
+})();
+;{const tbEl=document.querySelector('.topbar'),fsEl=document.getElementById('fsticky'),fbEl=document.getElementById('ftog');
+if(tbEl&&fsEl&&fbEl){
+ const updH=()=>{const th=tbEl.offsetHeight;document.documentElement.style.setProperty('--top-h',th+'px');document.documentElement.style.setProperty('--stick-h',(th+(fsEl.hidden?0:fsEl.offsetHeight))+'px')};
+ new ResizeObserver(updH).observe(tbEl);new ResizeObserver(updH).observe(fsEl);updH();
+ fbEl.addEventListener('click',()=>{const on=fsEl.hidden;fsEl.hidden=!on;fbEl.setAttribute('aria-pressed',String(on));fbEl.textContent='Filtri '+(on?'▾':'▸');updH()});
+}}
+</script>
+</body></html>

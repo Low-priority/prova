@@ -1,0 +1,55 @@
+{
+  "version": "1.0.9",
+  "generatedAt": "2026-12-04T12:37:25.298Z",
+  "buildHash": "b095931bd75d",
+  "pages": [
+    {
+      "id": "dex",
+      "en": "index.html",
+      "it": "it.html",
+      "data": "dex.json"
+    },
+    {
+      "id": "locations",
+      "en": "locations.html",
+      "it": "locations_it.html",
+      "data": "locations.json"
+    },
+    {
+      "id": "wild",
+      "en": "wild.html",
+      "it": "wild_it.html",
+      "data": "wild.json"
+    },
+    {
+      "id": "tutors",
+      "en": "tutors.html",
+      "it": "tutors_it.html",
+      "data": "tutors.json"
+    },
+    {
+      "id": "trainers",
+      "en": "trainers.html",
+      "it": "trainers_it.html",
+      "data": "trainers.json"
+    },
+    {
+      "id": "items",
+      "en": "items.html",
+      "it": "items_it.html",
+      "data": "items.json"
+    },
+    {
+      "id": "venues",
+      "en": "venues.html",
+      "it": "venues_it.html",
+      "data": "venues.json"
+    },
+    {
+      "id": "caps",
+      "en": "caps.html",
+      "it": "caps_it.html",
+      "data": "caps.json"
+    }
+  ]
+}

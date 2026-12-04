@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundless Black 2: Venues (EN)</title>
+<meta name="theme-color" content="#5aa9ff">
+<style>
+:root{color-scheme:dark;
+ --bg:#15171c;--card:#1f232b;--ink:#e6e8ec;--muted:#9aa3b2;--line:#2e3440;--head:#262b35;--head-ink:#f2f4f7;
+ --bar:#15171c;--soft:#262b34;--pic:#2a2f38;--accent:#5aa9ff;--fill:#2b6cd4;--rare:#45361a;--rare-ink:#f0d49a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);padding:20px 16px 48px;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-20px -16px 16px;padding:12px 16px;background:var(--bar);border-bottom:1px solid var(--line)}
+.brand{margin-right:auto;display:flex;flex-direction:column;gap:2px}
+.brand .hack{font-weight:800;font-size:18px;color:var(--ink)}
+.brand .cred{font-size:12px;color:var(--muted)}
+.brand .cred a{color:var(--accent);text-decoration:none;font-weight:700}
+.brand .cred a:hover{text-decoration:underline}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px;flex-wrap:wrap}
+.tabs a{text-decoration:none;padding:6px 11px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--ink);opacity:.8;white-space:nowrap}
+.tabs a:hover{opacity:1}
+.tabs a[aria-current="page"]{background:var(--fill);color:#fff;opacity:1}
+.langsw{display:flex;gap:3px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px}
+.langsw a{text-decoration:none;padding:6px 11px;border-radius:8px;font-weight:800;font-size:13px;color:var(--ink);opacity:.75}
+.langsw a:hover{opacity:1}
+.langsw a[aria-current="page"]{background:var(--fill);color:#fff;opacity:1}
+main{max-width:1180px;margin:0 auto}
+.filters{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 10px;align-items:center}
+.bar{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px;flex-wrap:wrap}
+.bar span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 6px}
+.chip{all:unset;cursor:pointer;padding:6px 11px;border-radius:9px;font-weight:700;font-size:13px;color:var(--ink);opacity:.8;white-space:nowrap}
+.chip:hover{opacity:1}
+.chip[aria-pressed="true"]{background:var(--fill);color:#fff;opacity:1}
+.qbox{flex:1 1 220px;max-width:340px;font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.note{color:var(--muted);font-size:13px;margin:0 0 12px;line-height:1.45}
+.note b{color:var(--ink)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 8px;text-align:center}
+.day b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.day span{display:block;font-size:13px;font-weight:800;margin-top:2px}
+.tnote{background:rgba(43,108,212,.14);border:1px solid rgba(90,169,255,.35);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;margin:0 0 12px}
+.sport-h{grid-column:1/-1;margin:8px 0 0;padding:8px 14px;background:var(--head);border:1px solid var(--line);border-radius:10px;font-size:15px;font-weight:800;color:var(--head-ink)}
+.subwrap{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.subtbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.subtbl th,.subtbl td{padding:7px 12px;border-top:1px solid var(--line);text-align:left}
+.subtbl tr:first-child th{border-top:0;background:var(--soft);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trainer{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.trainer.boss,.trainer.pool{grid-column:1/-1}
+.trainer.boss{border-color:var(--accent)}
+details.trainer.pool>summary.who{list-style:none;cursor:pointer;user-select:none}
+details.trainer.pool>summary.who::-webkit-details-marker{display:none}
+details.trainer.pool>summary.who::after{content:"▸";margin-left:auto;font-size:15px;color:var(--accent);font-weight:800;padding:0 4px}
+details.trainer.pool[open]>summary.who::after{content:"▾"}
+.who{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--soft);flex-wrap:wrap}
+.who .pic{height:48px;width:48px;flex:0 0 48px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--pic)}
+.who .pic img{max-width:48px;max-height:48px;image-rendering:pixelated;object-fit:contain}
+.tclass{margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tname{margin:0;font-size:16px;font-weight:800}
+.who .tclass::after{content:" · "}
+.badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge.bossb{background:var(--fill);color:#fff}
+.badge.cap{background:var(--rare);color:var(--rare-ink)}
+.badge.ivb{background:var(--card);color:var(--accent);border:1px solid var(--line)}
+.badge.cntb{background:#1f3d2c;color:#a8e6bf}
+.snames{padding:6px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);background:var(--bg)}
+.snames summary{cursor:pointer;font-weight:800;color:var(--ink)}
+.snames p{margin:6px 0 0;line-height:1.45}
+.vchips{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.vchip{font:inherit;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.vchip[aria-pressed="true"]{background:var(--fill);color:#fff;border-color:var(--fill)}
+.party-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+.trainer.boss .party-grid,.trainer.pool .party-grid{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.poke{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.poke .top{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 5px}
+.poke .pic{height:58px;width:58px;flex:0 0 58px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--pic)}
+.poke .pic img{image-rendering:pixelated;max-width:56px;max-height:56px;object-fit:contain}
+.info{min-width:0;flex:1}
+.pname{margin:0;font-weight:800;font-size:15px}
+.plv{font-weight:700;font-size:13px;color:var(--muted)}
+.types{margin:3px 0;display:flex;gap:4px;flex-wrap:wrap}
+.type{font-size:10px;font-weight:800;color:#fff;background:var(--t);padding:1px 6px;border-radius:999px}
+.facts{margin:0;font-size:12px;font-weight:600;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 6px}
+.held{background:var(--rare);color:var(--rare-ink);padding:0 6px;border-radius:999px;font-weight:700}
+.pmoves{list-style:none;margin:0;padding:5px 8px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:1px 8px}
+.pmoves li{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--t);flex:0 0 auto}
+.stbl{width:100%;border-collapse:collapse;font-size:11px;border-top:1px solid var(--line);background:var(--card);font-variant-numeric:tabular-nums}
+.stbl th,.stbl td{padding:2px 4px;text-align:right;border-bottom:1px solid rgba(46,52,64,.5)}
+.stbl th:first-child,.stbl td:first-child{text-align:left;padding-left:8px;color:var(--muted);font-weight:800;text-transform:uppercase;font-size:10px}
+.stbl th{color:var(--muted);font-size:10px;font-weight:700}
+.stbl tr.tot td{color:var(--ink);font-weight:800;border-bottom:0}
+.empty{color:var(--muted);font-weight:600;padding:24px 4px}
+@media (max-width:860px){.tgrid{grid-template-columns:1fr}.party-grid{grid-template-columns:1fr}.week{grid-template-columns:repeat(4,1fr)}}
+.ftog{all:unset;cursor:pointer;padding:6px 13px;border-radius:11px;font-weight:800;font-size:13px;background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.ftog:hover{border-color:var(--accent)}
+.ftog[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
+.fsticky{position:sticky;top:var(--top-h,58px);z-index:4;background:var(--bg);padding:8px 0 4px;margin:-8px 0 12px;border-bottom:1px solid var(--line)}
+
+.fact.ha{color:#f0d49a}
+.habadge{background:#3d2852;color:#e2c4ff;padding:0 5px;border-radius:999px;font-size:10px;font-weight:800;margin-left:3px;vertical-align:1px}
+.nat{background:var(--soft);color:var(--ink);border:1px solid var(--line);padding:0 6px;border-radius:999px;font-weight:700}
+.stbl td.natp{color:#6ee7a0}
+.stbl td.natm{color:#ff948a}</style></head><body>
+<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Venues</span><span class="cred">Extracted directly from Boundless Black 2 <span id="verBadge">v1.0.8</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Taking inspiration and adjusting from magickappy's guide</a></span></div>
+<button class="ftog" id="ftog" aria-pressed="true">Filters ▾</button><nav class="tabs"><a href="index.html">Pokédex</a><a href="locations.html">Locations</a><a href="wild.html">Wild Pokémon</a><a href="tutors.html">Tutors & TMs</a><a href="trainers.html">Trainers</a><a href="items.html">Key Items</a><a href="venues.html" aria-current="page">Venues</a><a href="caps.html">Level Caps</a></nav>
+<nav class="langsw" aria-label="Language"><a href="venues.html" aria-current="page">EN</a><a href="venues_it.html">IT</a></nav></header>
+
+<main>
+<div class="fsticky" id="fsticky">
+<div class="filters">
+ <div class="bar" id="venueBar"><span>Venue</span></div>
+ <input type="search" id="q" class="qbox" placeholder="Search trainer, Pokémon or move…" autocomplete="off">
+</div>
+<div class="filters" id="pwtCatWrap" hidden>
+ <div class="bar" id="pwtCatBar"><span>Counter</span></div>
+</div>
+<div class="filters" id="tierWrap" hidden>
+ <div class="bar" id="tierBar"><span id="tierLbl">Tier</span></div>
+ <div class="bar" id="foldWrap" hidden>
+  <button class="chip" id="expandAllBtn">Expand All</button>
+  <button class="chip" id="collapseAllBtn">Collapse All</button>
+ </div>
+</div>
+
+</div>
+<div id="weekBox"></div>
+<div id="tierNote"></div>
+<div class="tgrid" id="out"></div>
+</main>
+
+<script>
+(async function initPage(){
+const IMG='https://magickappy.github.io/boundless-black-2/docs/img/',ONLINE='https://magickappy.github.io/boundless-black-2/docs/img/';
+const UI={"stats":["HP","Atk","Def","SpA","SpD","Spe"],"tot":"Tot","who":"Trainers in pool","sets":"Pokémon sets","pwtDrift":"Driftveil (Lv 25)","pwtLeaders":"Gym Leaders (Lv 50)","pwtType":"Type Expert (Lv 50)","pwtChamp":"Champions (Lv 50)","pwtSpec":"Special · Heroes / Rivals / Villains","lblType":"Type","empty":"No trainers match the current filter."};
+const HA_TITLE="Hidden Ability";
+const LANG="en",PAGE="venues";
+const e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let manifest={version:'1.0.8',buildHash:'dev'},hasManifest=false;
+try{
+ const mr=await fetch('./data/manifest.json',{cache:'no-store'});
+ if(mr.ok){manifest=await mr.json();hasManifest=true;}
+}catch(err){}
+const vb=document.getElementById('verBadge');
+if(vb&&manifest&&manifest.version)vb.textContent='v'+String(manifest.version).replace(/^v/i,'');
+let D;
+try{
+ const dr=await fetch(`./data/${LANG}/${PAGE}.json?v=${encodeURIComponent(manifest.buildHash||manifest.version||'1.0.8')}`);
+ if(!dr.ok)throw new Error('HTTP '+dr.status);
+ D=await dr.json();
+ if(!hasManifest&&vb&&D&&D.version)vb.textContent='v'+String(D.version).replace(/^v/i,'');
+}catch(err){
+ const box=document.getElementById("out");
+ if(box)box.innerHTML=`<p class="empty">Serve this folder via an HTTP server or GitHub Pages to load data/*.json.<br><small>${e(err&&err.message?err.message:String(err))}</small></p>`;
+ return;
+}
+const NAT_MAP={
+ hardy:[0,0],ardita:[0,0],docile:[0,0],serious:[0,0],seria:[0,0],bashful:[0,0],ritrosa:[0,0],quirky:[0,0],furba:[0,0],
+ lonely:[1,2],schiva:[1,2],brave:[1,5],audace:[1,5],adamant:[1,3],decisa:[1,3],naughty:[1,4],birbona:[1,4],
+ bold:[2,1],sicura:[2,1],relaxed:[2,5],placida:[2,5],impish:[2,3],scaltra:[2,3],lax:[2,4],fiacca:[2,4],
+ timid:[5,1],timida:[5,1],hasty:[5,2],lesta:[5,2],jolly:[5,3],allegra:[5,3],naive:[5,4],ingenua:[5,4],
+ modest:[3,1],modesta:[3,1],mild:[3,2],mite:[3,2],quiet:[3,5],quieta:[3,5],rash:[3,4],ardente:[3,4],
+ calm:[4,1],calma:[4,1],gentle:[4,2],gentile:[4,2],sassy:[4,5],vivace:[4,5],careful:[4,3],cauta:[4,3]
+};
+function getNatMult(nat,idx){
+ if(!nat||!idx)return 1.0;
+ const pair=NAT_MAP[String(nat).trim().toLowerCase()];
+ if(!pair||pair[0]===0)return 1.0;
+ if(pair[0]===idx)return 1.1;
+ if(pair[1]===idx)return 0.9;
+ return 1.0;
+}
+function calcHp(b,iv,ev,lv){return b===1?1:Math.floor(((2*b+iv+Math.floor(ev/4))*lv)/100)+lv+10}
+function calcSt(b,iv,ev,lv,natMult){
+ const raw=Math.floor(((2*b+iv+Math.floor(ev/4))*lv)/100)+5;
+ if(natMult===1.1)return Math.floor(raw*11/10);
+ if(natMult===0.9)return Math.floor(raw*9/10);
+ return natMult&&natMult!==1?Math.floor(raw*natMult):raw;
+}
+const T=D.types,C=D.colours;
+
+let st={vi:0,pwtCat:'leaders',tier:'',typeIdx:-1,q:''};
+const vBar=document.getElementById('venueBar'),tBar=document.getElementById('tierBar'),tWrap=document.getElementById('tierWrap'),tLbl=document.getElementById('tierLbl');
+const pCatWrap=document.getElementById('pwtCatWrap'),pCatBar=document.getElementById('pwtCatBar'),foldWrap=document.getElementById('foldWrap');
+
+D.venues.forEach((v,i)=>{
+ const b=document.createElement('button');b.className='chip';b.dataset.vi=i;b.setAttribute('aria-pressed',i===0?'true':'false');b.textContent=v.name;
+ vBar.appendChild(b);
+});
+
+const PWT_CATS=[
+ {id:'drift',lbl:UI.pwtDrift,tiers:['1']},
+ {id:'leaders',lbl:UI.pwtLeaders,tiers:['2','3','4','5','6','9','10','7']},
+ {id:'type',lbl:UI.pwtType,tiers:['7']},
+ {id:'champ',lbl:UI.pwtChamp,tiers:['8']},
+ {id:'special',lbl:UI.pwtSpec,tiers:['11','12','13','14']}
+];
+
+function isPwtVenue(v){return v.id==='pokmonworldtournament'}
+
+function renderStats(p){
+ const bs=p.base;if(!bs||bs.length<6)return '';
+ const lv=p.lv||50;
+ const ivs=Array.isArray(p.ivs)&&p.ivs.length>=6?p.ivs:[0,1,2,3,4,5].map(()=>p.iv!=null?p.iv:31);
+ const evs=Array.isArray(p.evs)&&p.evs.length>=6?p.evs:[0,0,0,0,0,0];
+ const mults=[1,1,2,3,4,5].map((idx,i)=>i===0?1:getNatMult(p.nat,idx));
+ const tot=[
+  calcHp(bs[0],ivs[0],evs[0],lv),
+  calcSt(bs[1],ivs[1],evs[1],lv,mults[1]),
+  calcSt(bs[2],ivs[2],evs[2],lv,mults[2]),
+  calcSt(bs[3],ivs[3],evs[3],lv,mults[3]),
+  calcSt(bs[4],ivs[4],evs[4],lv,mults[4]),
+  calcSt(bs[5],ivs[5],evs[5],lv,mults[5])
+ ];
+ return `<table class="stbl"><tr><th></th>${UI.stats.map(x=>`<th>${x}</th>`).join('')}</tr>`+
+  `<tr><td>IV</td>${ivs.map(v=>`<td>${v}</td>`).join('')}</tr>`+
+  `<tr><td>EV</td>${evs.map(v=>`<td>${v}</td>`).join('')}</tr>`+
+  `<tr class="tot"><td>${UI.tot}</td>${tot.map((v,i)=>{const cls=mults[i]>1?' class="natp"':mults[i]<1?' class="natm"':'';return `<td${cls}>${v}</td>`}).join('')}</tr></table>`;
+}
+function renderPoke(p,isBoss){
+ const img=p.img?`<img loading="lazy" src="${IMG}${p.img[0]}" onerror="this.onerror=null;this.src='${ONLINE}${p.img[0]}'" width="${p.img[1]}" height="${p.img[2]}" alt="">`:'';
+ const tys=(p.types||[]).map(t=>`<span class="type" style="--t:${C[t]}">${T[t]}</span>`).join('');
+ let facts='';
+ if(p.abil){
+  const ha=p.abilSlot===3?`<span class="habadge" title="${e(HA_TITLE)}">HA</span>`:'';
+  facts+=`<span class="fact${p.abilSlot===3?' ha':''}">${e(p.abil)}${ha}</span>`;
+ }
+ if(p.nat)facts+=`<span class="nat">${e(p.nat)}</span>`;
+ if(p.item)facts+=`<span class="held">${e(p.item)}</span>`;
+ const mvs=(p.mv||[]).map(([mn,mt])=>`<li><span class="dot" style="--t:${C[mt]||'#888'}" title="${T[mt]||''}"></span>${e(mn)}</li>`).join('');
+ const showStats=isBoss||(Array.isArray(p.evs)&&p.evs.some(v=>v>0))||!!p.nat;
+ return `<div class="poke"><div class="top"><div class="pic">${img}</div><div class="info"><p class="pname">${e(p.name)} <span class="plv">Lv ${p.lv||50}</span></p><p class="types">${tys}</p><p class="facts">${facts}</p></div></div><ul class="pmoves">${mvs}</ul>${showStats?renderStats(p):''}</div>`;
+}
+
+function buildPwtBars(v){
+ pCatWrap.hidden=false;
+ pCatBar.querySelectorAll('button').forEach(x=>x.remove());
+ PWT_CATS.forEach(c=>{
+  const b=document.createElement('button');b.className='chip';b.dataset.pc=c.id;b.setAttribute('aria-pressed',String(c.id===st.pwtCat));b.textContent=c.lbl;
+  pCatBar.appendChild(b);
+ });
+ tBar.querySelectorAll('button').forEach(x=>x.remove());
+ const cat=PWT_CATS.find(c=>c.id===st.pwtCat)||PWT_CATS[0];
+ if(cat.id==='type'){
+  tWrap.hidden=false;tLbl.textContent=UI.lblType;
+  if(st.typeIdx<0)st.typeIdx=0;
+  st.tier='7';
+  T.forEach((tn,ti)=>{
+   const b=document.createElement('button');b.className='chip';b.dataset.ty=ti;b.setAttribute('aria-pressed',String(ti===st.typeIdx));b.textContent=tn;
+   tBar.appendChild(b);
+  });
+ }else{
+  st.typeIdx=-1;
+  const subTiers=cat.tiers.map(id=>v.tiers.find(x=>x.id===id)).filter(Boolean);
+  if(subTiers.length<=1){
+   tWrap.hidden=true;st.tier=subTiers[0]?subTiers[0].id:'1';
+  }else{
+   tWrap.hidden=false;tLbl.textContent=v.tierLbl||'Tournament';
+   if(!subTiers.some(x=>x.id===st.tier))st.tier=subTiers[0].id;
+   subTiers.forEach(tr=>{
+    const b=document.createElement('button');b.className='chip';b.dataset.t=tr.id;b.setAttribute('aria-pressed',String(tr.id===st.tier));b.textContent=tr.label;
+    tBar.appendChild(b);
+   });
+  }
+ }
+}
+
+function buildTiers(){
+ const v=D.venues[st.vi];
+ if(!v)return;
+ if(isPwtVenue(v)){foldWrap.hidden=true;buildPwtBars(v);return}
+ pCatWrap.hidden=true;st.typeIdx=-1;
+ tBar.querySelectorAll('button').forEach(x=>x.remove());
+ const hasPools=v.items.some(x=>x.pool);
+ foldWrap.hidden=!hasPools;
+ if(!v.tiers||!v.tiers.length){tWrap.hidden=!hasPools;st.tier='';return}
+ tWrap.hidden=false;
+ tLbl.textContent=v.tierLbl||'Tier';
+ st.tier=v.tiers[0].id;
+ v.tiers.forEach((tr,i)=>{
+  const b=document.createElement('button');b.className='chip';b.dataset.t=tr.id;b.setAttribute('aria-pressed',i===0?'true':'false');b.textContent=tr.label;
+  tBar.appendChild(b);
+ });
+}
+
+function pokeHits(p,w){
+ return p.name.toLowerCase().includes(w)||(p.abil||'').toLowerCase().includes(w)||(p.nat||'').toLowerCase().includes(w)||(p.item||'').toLowerCase().includes(w)||(p.mv||[]).some(m=>m[0].toLowerCase().includes(w));
+}
+
+function render(){
+ const v=D.venues[st.vi];
+ if(!v){document.getElementById('out').innerHTML=`<p class="empty">${UI.empty}</p>`;return}
+ const w=st.q.trim().toLowerCase();
+ document.getElementById('weekBox').innerHTML=(v.week&&v.week.length)?'<div class="week">'+v.week.map(([d,val])=>`<div class="day"><b>${e(d)}</b><span>${e(val)}</span></div>`).join('')+'</div>':'';
+ const curTierObj=(v.tiers||[]).find(x=>x.id===st.tier);
+ document.getElementById('tierNote').innerHTML=(curTierObj&&curTierObj.note)?`<div class="tnote">${e(curTierObj.note)}</div>`:'';
+
+ const wantTypeName=(isPwtVenue(v)&&st.typeIdx>=0)?T[st.typeIdx].toLowerCase():'';
+ const out=[], renderedTrainers=[];
+ let lastSport='', poolCountInView=0;
+ for(const it of v.items){
+  if(!v.globalSwitch&&st.tier&&it.tier!==st.tier)continue;
+  if(it.pool)poolCountInView++;
+ }
+
+ for(const it of v.items){
+  if(!v.globalSwitch&&st.tier&&it.tier!==st.tier)continue;
+  if(it.kind==='table'){
+   if(w&&!it.rows.some(r=>r.some(c=>c.toLowerCase().includes(w))))continue;
+   if(it.sport&&it.sport!==lastSport){out.push(`<h3 class="sport-h">${e(it.sport)}</h3>`);lastSport=it.sport}
+   const trs=it.rows.map((r,ri)=>'<tr>'+r.map(c=>ri===0?`<th>${e(c)}</th>`:`<td>${e(c)}</td>`).join('')+'</tr>').join('');
+   out.push(`<div class="subwrap"><table class="subtbl">${trs}</table></div>`);
+   continue;
+  }
+  const t=it;
+  if(wantTypeName){
+   const caps=(t.caps||[]).map(c=>c.toLowerCase());
+   if(!caps.includes(wantTypeName))continue;
+  }
+  if(w){
+   const hit=t.name.toLowerCase().includes(w)||t.class.toLowerCase().includes(w)||(t.who||'').toLowerCase().includes(w)||
+    t.grids.some(g=>g.party.some(p=>pokeHits(p,w)));
+   if(!hit)continue;
+  }
+  if(t.sport&&t.sport!==lastSport){out.push(`<h3 class="sport-h">${e(t.sport)}</h3>`);lastSport=t.sport}
+  const ti=renderedTrainers.length;
+  renderedTrainers.push(t);
+  const sp=t.sprite?`<img loading="lazy" src="${IMG}${t.sprite[0]}" onerror="this.onerror=null;this.src='${ONLINE}${t.sprite[0]}'" width="${t.sprite[1]}" height="${t.sprite[2]}" alt="">`:'';
+  const capBadges=(t.caps||[]).map(cp=>`<span class="badge cap">${e(cp)}</span>`).join('');
+  let badges=(t.boss?`<span class="badge bossb">Boss</span>`:'')+capBadges+(t.tnames?`<span class="badge ivb">${e(t.tnames)}</span>`:'');
+  let activeGrid=t.grids[0];
+  let activeV=activeGrid?(activeGrid.v||''):'';
+  if(v.globalSwitch&&st.tier&&t.grids.length>1){
+   const mg=t.grids.find(g=>g.v===st.tier);
+   if(mg){activeGrid=mg;activeV=st.tier}
+  }
+  let chips='';
+  if(t.vchips&&t.vchips.length){
+   chips='<div class="vchips">'+t.vchips.map(vc=>`<button class="vchip" data-ti="${ti}" data-pick="${e(vc.pick)}" aria-pressed="${vc.pick===activeV}">${e(vc.label)}</button>`).join('')+'</div>';
+  }
+  let mons=activeGrid?activeGrid.party:[];
+  if(w&&t.pool){
+   const fMons=mons.filter(p=>pokeHits(p,w));
+   if(fMons.length)mons=fMons;
+  }
+  const party=mons.map(p=>renderPoke(p,!!t.boss)).join('');
+  if(t.pool){
+   const openAttr=(w||poolCountInView===1)?' open':'';
+   const whoHtml=t.who?`<details class="snames"><summary>${UI.who}</summary><p>${e(t.who)}</p></details>`:'';
+   out.push(`<details class="trainer pool"${openAttr}><summary class="who">${sp?`<div class="pic">${sp}</div>`:''}<p class="tclass">${e(t.class)}</p><p class="tname">${e(t.name)}</p>${badges}<span class="badge cntb">${mons.length} ${UI.sets}</span></summary>${whoHtml}<div class="party-grid">${party}</div></details>`);
+  }else{
+   out.push(`<article class="trainer${t.boss?' boss':''}"><div class="who">${sp?`<div class="pic">${sp}</div>`:''}<p class="tclass">${e(t.class)}</p><p class="tname">${e(t.name)}</p>${badges}${chips}</div><div class="party-grid">${party}</div></article>`);
+  }
+ }
+ document.getElementById('out').innerHTML=out.length?out.join(''):`<p class="empty">${UI.empty}</p>`;
+ document.getElementById('out')._list=renderedTrainers;
+}
+
+vBar.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-vi]');if(!b)return;
+ st.vi=+b.dataset.vi;
+ vBar.querySelectorAll('[data-vi]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ buildTiers();render();scrollTo(0,0);
+});
+pCatBar.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-pc]');if(!b)return;
+ st.pwtCat=b.dataset.pc;
+ buildPwtBars(D.venues[st.vi]);render();scrollTo(0,0);
+});
+tBar.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-t],[data-ty]');if(!b)return;
+ if(b.dataset.ty!=null){st.typeIdx=+b.dataset.ty;tBar.querySelectorAll('[data-ty]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ else{st.tier=b.dataset.t;tBar.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ render();scrollTo(0,0);
+});
+document.getElementById('expandAllBtn').addEventListener('click',()=>document.querySelectorAll('#out details.pool').forEach(d=>d.open=true));
+document.getElementById('collapseAllBtn').addEventListener('click',()=>document.querySelectorAll('#out details.pool').forEach(d=>d.open=false));
+let qt;document.getElementById('q').addEventListener('input',ev=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=ev.target.value;render()},120)});
+document.getElementById('out').addEventListener('click',ev=>{
+ const b=ev.target.closest('.vchip');if(!b)return;
+ const list=document.getElementById('out')._list||[];
+ const t=list[+b.dataset.ti];if(!t)return;
+ const art=b.closest('.trainer');
+ art.querySelectorAll('.vchip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const g=t.grids.find(x=>x.v===b.dataset.pick)||t.grids[0];
+ art.querySelector('.party-grid').innerHTML=g.party.map(p=>renderPoke(p,!!t.boss)).join('');
+});
+
+buildTiers();render();
+})();
+;{const tbEl=document.querySelector('.topbar'),fsEl=document.getElementById('fsticky'),fbEl=document.getElementById('ftog');
+if(tbEl&&fsEl&&fbEl){
+ const updH=()=>{const th=tbEl.offsetHeight;document.documentElement.style.setProperty('--top-h',th+'px');document.documentElement.style.setProperty('--stick-h',(th+(fsEl.hidden?0:fsEl.offsetHeight))+'px')};
+ new ResizeObserver(updH).observe(tbEl);new ResizeObserver(updH).observe(fsEl);updH();
+ fbEl.addEventListener('click',()=>{const on=fsEl.hidden;fsEl.hidden=!on;fbEl.setAttribute('aria-pressed',String(on));fbEl.textContent='Filters '+(on?'▾':'▸');updH()});
+}}
+</script>
+</body></html>

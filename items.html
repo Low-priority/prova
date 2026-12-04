@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundless Black 2: Key Items (EN)</title>
+<meta name="theme-color" content="#5aa9ff">
+<style>
+:root{color-scheme:dark;
+ --bg:#15171c;--card:#1f232b;--ink:#e6e8ec;--muted:#9aa3b2;--line:#2e3440;--head:#262b35;--head-ink:#f2f4f7;
+ --bar:#15171c;--soft:#262b34;--pic:#2a2f38;--accent:#5aa9ff;--fill:#2b6cd4;--rare:#45361a;--rare-ink:#f0d49a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);padding:20px 16px 48px;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-20px -16px 16px;padding:12px 16px;background:var(--bar);border-bottom:1px solid var(--line)}
+.brand{margin-right:auto;display:flex;flex-direction:column;gap:2px}
+.brand .hack{font-weight:800;font-size:18px;color:var(--ink)}
+.brand .cred{font-size:12px;color:var(--muted)}
+.brand .cred a{color:var(--accent);text-decoration:none;font-weight:700}
+.brand .cred a:hover{text-decoration:underline}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px;flex-wrap:wrap}
+.tabs a{text-decoration:none;padding:6px 11px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--ink);opacity:.8;white-space:nowrap}
+.tabs a:hover{opacity:1}
+.tabs a[aria-current="page"]{background:var(--fill);color:#fff;opacity:1}
+.langsw{display:flex;gap:3px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px}
+.langsw a{text-decoration:none;padding:6px 11px;border-radius:8px;font-weight:800;font-size:13px;color:var(--ink);opacity:.75}
+.langsw a:hover{opacity:1}
+.langsw a[aria-current="page"]{background:var(--fill);color:#fff;opacity:1}
+main{max-width:1180px;margin:0 auto}
+.filters{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 10px;align-items:center}
+.bar{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px;flex-wrap:wrap}
+.bar span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 6px}
+.chip{all:unset;cursor:pointer;padding:6px 11px;border-radius:9px;font-weight:700;font-size:13px;color:var(--ink);opacity:.8;white-space:nowrap}
+.chip:hover{opacity:1}
+.chip[aria-pressed="true"]{background:var(--fill);color:#fff;opacity:1}
+.qbox{flex:1 1 220px;max-width:340px;font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.note{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.45}
+.note b{color:var(--ink)}
+.secs{display:flex;flex-direction:column;gap:18px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sec>h2{margin:0;padding:12px 16px;background:var(--head);color:var(--head-ink);font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px}
+.sec>h2 small{margin-left:auto;font-size:12px;color:var(--muted)}
+.ilist{display:flex;flex-direction:column}
+.irow{display:flex;align-items:center;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
+.irow:first-child{border-top:0}
+.iico{width:42px;height:42px;flex:0 0 42px;border-radius:9px;background:var(--pic);display:flex;align-items:center;justify-content:center}
+.iico img{max-width:38px;max-height:38px;image-rendering:pixelated;object-fit:contain}
+.ibody{min-width:0;flex:1}
+.iname{margin:0;font-weight:800;font-size:15px}
+.idesc{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.38}
+.ibadge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--rare);color:var(--rare-ink);white-space:nowrap}
+.acq{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.acq.shop{background:#1f3d2c;color:#a8e6bf}
+.acq.bp{background:#233858;color:#a8d1ff}
+.acq.coins{background:#4a3b16;color:#ffe08a}
+.acq.shards{background:#3d2852;color:#e2c4ff}
+.acq.lotto{background:#4a2b22;color:#ffc4b0}
+.empty{color:var(--muted);font-weight:600;padding:24px 4px}
+.ftog{all:unset;cursor:pointer;padding:6px 13px;border-radius:11px;font-weight:800;font-size:13px;background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.ftog:hover{border-color:var(--accent)}
+.ftog[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
+.fsticky{position:sticky;top:var(--top-h,58px);z-index:4;background:var(--bg);padding:8px 0 4px;margin:-8px 0 12px;border-bottom:1px solid var(--line)}
+</style></head><body>
+<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Key Items</span><span class="cred">Extracted directly from Boundless Black 2 <span id="verBadge">v1.0.8</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Taking inspiration and adjusting from magickappy's guide</a></span></div>
+<button class="ftog" id="ftog" aria-pressed="true">Filters ▾</button><nav class="tabs"><a href="index.html">Pokédex</a><a href="locations.html">Locations</a><a href="wild.html">Wild Pokémon</a><a href="tutors.html">Tutors & TMs</a><a href="trainers.html">Trainers</a><a href="items.html" aria-current="page">Key Items</a><a href="venues.html">Venues</a><a href="caps.html">Level Caps</a></nav>
+<nav class="langsw" aria-label="Language"><a href="items.html" aria-current="page">EN</a><a href="items_it.html">IT</a></nav></header>
+
+<main>
+<div class="fsticky" id="fsticky">
+<div class="filters">
+ <div class="bar" id="catBar"><span>Category</span>
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+ </div>
+ <input type="search" id="q" class="qbox" placeholder="Search item, Mega Stone or location…" autocomplete="off">
+</div>
+<div class="filters">
+ <div class="bar" id="whenBar"><span>When</span>
+  <button class="chip" data-w="all" aria-pressed="true">All</button>
+  <button class="chip" data-w="0" aria-pressed="false">Any time</button>
+  <button class="chip" data-w="12" aria-pressed="false">1–2 Badges</button>
+  <button class="chip" data-w="34" aria-pressed="false">3–4 Badges</button>
+  <button class="chip" data-w="56" aria-pressed="false">5–6 Badges</button>
+  <button class="chip" data-w="78" aria-pressed="false">7–8 Badges</button>
+  <button class="chip" data-w="post" aria-pressed="false">Post-League</button>
+ </div>
+ <div class="bar" id="acqBar"><span>How</span>
+  <button class="chip" data-a="all" aria-pressed="true">All</button>
+  <button class="chip" data-a="shop" aria-pressed="false">Purchasable</button>
+  <button class="chip" data-a="bp" aria-pressed="false">Points (BP)</button>
+  <button class="chip" data-a="coins" aria-pressed="false">Coins</button>
+  <button class="chip" data-a="shards" aria-pressed="false">Shards</button>
+ </div>
+</div>
+
+</div>
+<div class="secs" id="secs"></div>
+</main>
+
+<script>
+(async function initPage(){
+const IMG='https://magickappy.github.io/boundless-black-2/docs/img/',ONLINE='https://magickappy.github.io/boundless-black-2/docs/img/';
+const UI={"acq":{"shop":"Purchasable","bp":"Points (BP)","coins":"Coins","shards":"Shards","lotto":"Lottery"},"empty":"No items match the current filter."};
+const LANG="en",PAGE="items";
+const e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let manifest={version:'1.0.8',buildHash:'dev'},hasManifest=false;
+try{
+ const mr=await fetch('./data/manifest.json',{cache:'no-store'});
+ if(mr.ok){manifest=await mr.json();hasManifest=true;}
+}catch(err){}
+const vb=document.getElementById('verBadge');
+if(vb&&manifest&&manifest.version)vb.textContent='v'+String(manifest.version).replace(/^v/i,'');
+let D;
+try{
+ const dr=await fetch(`./data/${LANG}/${PAGE}.json?v=${encodeURIComponent(manifest.buildHash||manifest.version||'1.0.8')}`);
+ if(!dr.ok)throw new Error('HTTP '+dr.status);
+ D=await dr.json();
+ if(!hasManifest&&vb&&D&&D.version)vb.textContent='v'+String(D.version).replace(/^v/i,'');
+}catch(err){
+ const box=document.getElementById("secs");
+ if(box)box.innerHTML=`<p class="empty">Serve this folder via an HTTP server or GitHub Pages to load data/*.json.<br><small>${e(err&&err.message?err.message:String(err))}</small></p>`;
+ return;
+}
+let st={c:'all',w:'all',a:'all',q:''};
+
+function whenBucket(b){
+ const s=(b||'').toLowerCase();
+ if(!s||s.includes('any')||s.includes('sempre')||s.includes('0 '))return '0';
+ if(s.includes('post')||s.includes('champ')||s.includes('johto')||s.includes('lega'))return 'post';
+ const m=s.match(/(\d+)/);
+ if(!m)return '0';
+ const n=+m[1];
+ if(n<=2)return '12';
+ if(n<=4)return '34';
+ if(n<=6)return '56';
+ return '78';
+}
+
+const bar=document.getElementById('catBar'),wBar=document.getElementById('whenBar');
+for(const s of (D.sections||[])){
+ const b=document.createElement('button');b.className='chip';b.dataset.c=s.id;b.setAttribute('aria-pressed','false');b.textContent=s.title;
+ bar.appendChild(b);
+}
+
+function render(){
+ const w=st.q.trim().toLowerCase();
+ const out=[];
+ for(const s of (D.sections||[])){
+  if(st.c!=='all'&&s.id!==st.c)continue;
+  const rows=s.items.filter(x=>{
+   if(st.w!=='all'&&whenBucket(x.b)!==st.w)return false;
+   if(st.a!=='all'&&(x.acq||'')!==st.a)return false;
+   return !w||x.n.toLowerCase().includes(w)||x.w.toLowerCase().includes(w)||(x.b||'').toLowerCase().includes(w);
+  });
+  if(!rows.length)continue;
+  const html=rows.map(x=>{
+   const ic=x.img?`<img loading="lazy" src="${IMG}${x.img[0]}" onerror="this.onerror=null;this.src='${ONLINE}${x.img[0]}'" width="${x.img[1]}" height="${x.img[2]}" alt="">`:'';
+   const acqB=(x.acq&&UI.acq&&UI.acq[x.acq])?`<span class="acq ${x.acq}">${e(UI.acq[x.acq])}</span>`:'';
+   return `<div class="irow"><div class="iico">${ic}</div><div class="ibody"><p class="iname">${e(x.n)}</p><p class="idesc">${e(x.w)}</p></div>${acqB}${x.b?`<span class="ibadge">${e(x.b)}</span>`:''}</div>`;
+  }).join('');
+  out.push(`<section class="sec"><h2>${e(s.title)}<small>${rows.length}</small></h2><div class="ilist">${html}</div></section>`);
+ }
+ document.getElementById('secs').innerHTML=out.length?out.join(''):`<p class="empty">${UI.empty}</p>`;
+}
+
+bar.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-c]');if(!b)return;
+ st.c=b.dataset.c;
+ bar.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ render();scrollTo(0,0);
+});
+wBar.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-w]');if(!b)return;
+ st.w=b.dataset.w;
+ wBar.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ render();scrollTo(0,0);
+});
+const aBar=document.getElementById('acqBar');
+aBar.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-a]');if(!b)return;
+ st.a=b.dataset.a;
+ aBar.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ render();scrollTo(0,0);
+});
+let qt;document.getElementById('q').addEventListener('input',ev=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=ev.target.value;render()},120)});
+render();
+})();
+;{const tbEl=document.querySelector('.topbar'),fsEl=document.getElementById('fsticky'),fbEl=document.getElementById('ftog');
+if(tbEl&&fsEl&&fbEl){
+ const updH=()=>{const th=tbEl.offsetHeight;document.documentElement.style.setProperty('--top-h',th+'px');document.documentElement.style.setProperty('--stick-h',(th+(fsEl.hidden?0:fsEl.offsetHeight))+'px')};
+ new ResizeObserver(updH).observe(tbEl);new ResizeObserver(updH).observe(fsEl);updH();
+ fbEl.addEventListener('click',()=>{const on=fsEl.hidden;fsEl.hidden=!on;fbEl.setAttribute('aria-pressed',String(on));fbEl.textContent='Filters '+(on?'▾':'▸');updH()});
+}}
+</script>
+</body></html>

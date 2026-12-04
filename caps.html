@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundless Black 2: Level Caps (EN)</title>
+<meta name="theme-color" content="#5aa9ff">
+<style>
+:root{color-scheme:dark;
+ --bg:#15171c;--card:#1f232b;--ink:#e6e8ec;--muted:#9aa3b2;--line:#2e3440;--head:#262b35;--head-ink:#f2f4f7;
+ --bar:#15171c;--soft:#262b34;--accent:#5aa9ff;--fill:#2b6cd4;--rare:#45361a;--rare-ink:#f0d49a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);padding:20px 16px 48px;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-20px -16px 18px;padding:12px 16px;background:var(--bar);border-bottom:1px solid var(--line)}
+.brand{margin-right:auto;display:flex;flex-direction:column;gap:2px}
+.brand .hack{font-weight:800;font-size:18px;color:var(--ink)}
+.brand .cred{font-size:12px;color:var(--muted)}
+.brand .cred a{color:var(--accent);text-decoration:none;font-weight:700}
+.brand .cred a:hover{text-decoration:underline}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px;flex-wrap:wrap}
+.tabs a{text-decoration:none;padding:6px 11px;border-radius:9px;font-weight:700;font-size:13px;color:var(--ink);opacity:.8;white-space:nowrap}
+.tabs a:hover{opacity:1}
+.tabs a[aria-current="page"]{background:var(--fill);color:#fff;opacity:1}
+.langsw{display:flex;gap:3px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px}
+.langsw a{text-decoration:none;padding:6px 11px;border-radius:8px;font-weight:800;font-size:13px;color:var(--ink);opacity:.75}
+.langsw a:hover{opacity:1}
+.langsw a[aria-current="page"]{background:var(--fill);color:#fff;opacity:1}
+main{max-width:780px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card h2{margin:0;padding:14px 18px;background:var(--head);color:var(--head-ink);font-size:20px;font-weight:800}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{display:flex;align-items:center;gap:14px;padding:12px 18px;border-top:1px solid var(--line)}
+.clist li:first-child{border-top:0}
+.stage{min-width:120px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.lvpill{font-size:15px;font-weight:800;padding:4px 14px;border-radius:999px;background:var(--rare);color:var(--rare-ink);min-width:84px;text-align:center}
+.lvpill.nocap{background:#1b3864;color:#9ecaff}
+.until{color:var(--ink);font-size:14.5px;font-weight:600;flex:1}
+.go{text-decoration:none;font-size:12px;font-weight:800;color:var(--accent);padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.go:hover{background:var(--fill);color:#fff;border-color:var(--fill)}
+
+[hidden]{display:none!important}
+.filters{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 12px;align-items:center}
+.bar{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px;flex-wrap:wrap}
+.bar span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 6px}
+.chip{all:unset;cursor:pointer;padding:6px 11px;border-radius:9px;font-weight:700;font-size:13px;color:var(--ink);opacity:.8;white-space:nowrap}
+.chip:hover{opacity:1}
+.chip[aria-pressed="true"]{background:var(--fill);color:#fff;opacity:1}
+.cards{display:flex;flex-direction:column;gap:16px}
+.empty{color:var(--muted);font-weight:600;padding:24px 4px}</style></head><body>
+<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Level Caps</span><span class="cred">Extracted directly from Boundless Black 2 <span id="verBadge">v1.0.8</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Taking inspiration and adjusting from magickappy's guide</a></span></div>
+<nav class="tabs"><a href="index.html">Pokédex</a><a href="locations.html">Locations</a><a href="wild.html">Wild Pokémon</a><a href="tutors.html">Tutors & TMs</a><a href="trainers.html">Trainers</a><a href="items.html">Key Items</a><a href="venues.html">Venues</a><a href="caps.html" aria-current="page">Level Caps</a></nav>
+<nav class="langsw" aria-label="Language"><a href="caps.html" aria-current="page">EN</a><a href="caps_it.html">IT</a></nav></header>
+
+<main>
+<div class="filters">
+ <div class="bar" id="regBar"><span>Region</span>
+  <button class="chip" data-reg="all" aria-pressed="true">All</button>
+ </div>
+</div>
+<div class="filters" id="chapterWrap" hidden>
+ <div class="bar" id="chapterBar"><span>Chapter</span></div>
+</div>
+<div class="cards" id="cards"></div>
+</main>
+
+<script>
+(async function initPage(){
+const TR="trainers.html";
+const UI={trBtn:"Trainers →",all:"All",cardTitle:"Progression Level Caps",noCap:"No cap",empty:"No level caps found."};
+const LANG="en",PAGE="caps";
+const e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let manifest={version:'1.0.8',buildHash:'dev'},hasManifest=false;
+try{
+ const mr=await fetch('./data/manifest.json',{cache:'no-store'});
+ if(mr.ok){manifest=await mr.json();hasManifest=true;}
+}catch(err){}
+const vb=document.getElementById('verBadge');
+if(vb&&manifest&&manifest.version)vb.textContent='v'+String(manifest.version).replace(/^v/i,'');
+let D;
+try{
+ const dr=await fetch(`./data/${LANG}/${PAGE}.json?v=${encodeURIComponent(manifest.buildHash||manifest.version||'1.0.8')}`);
+ if(!dr.ok)throw new Error('HTTP '+dr.status);
+ D=await dr.json();
+ if(!hasManifest&&vb&&D&&D.version)vb.textContent='v'+String(D.version).replace(/^v/i,'');
+}catch(err){
+ const box=document.getElementById("cards");
+ if(box)box.innerHTML=`<p class="empty">Serve this folder via an HTTP server or GitHub Pages to load data/*.json.<br><small>${e(err&&err.message?err.message:String(err))}</small></p>`;
+ return;
+}
+const normCh=c=>{const s=String(c||'').toLowerCase().replace(/[\s_-]+/g,'');return s==='post'?'postleague':s};
+function getRegions(it){
+ if(Array.isArray(it.regions))return it.regions.map(String);
+ if(it.region)return Array.isArray(it.region)?it.region.map(String):String(it.region).split(/\s+/).filter(Boolean);
+ const ph=String(it.phase||it.ph||'').split(/\s+/).filter(Boolean);
+ const res=[];
+ if(ph.includes('pre')||ph.includes('post')||!ph.length)res.push('unova');
+ if(ph.includes('johto'))res.push('johto');
+ if(ph.includes('warp'))res.push('warp');
+ return res.length?res:['unova'];
+}
+function getChapters(it){
+ if(Array.isArray(it.chapters))return it.chapters.map(String);
+ if(it.chapter)return Array.isArray(it.chapter)?it.chapter.map(String):String(it.chapter).split(/\s+/).filter(Boolean);
+ if(it.ch)return String(it.ch).split(/\s+/).filter(Boolean);
+ const ph=String(it.phase||it.ph||'').split(/\s+/).filter(Boolean);
+ if(ph.includes('post')&&!ph.includes('pre'))return ['post_league'];
+ if(ph.includes('warp'))return ['warp'];
+ return [];
+}
+
+function normalizeRows(){
+ const raw=Array.isArray(D.caps)?D.caps:(Array.isArray(D.rows)?D.rows:null);
+ if(raw){
+  return raw.map(r=>Array.isArray(r)?{region:'unova',stage:r[0],lv:r[1],until:r[2],chapter:r[3],noCap:!!r[4]}:r);
+ }
+ const out=[];
+ if(Array.isArray(D.regions)){
+  for(const reg of D.regions){
+   for(const c of (reg.chapters||[])){
+    if(c.cap!==undefined||c.lv||c.until||c.stage){
+     out.push({region:reg.id,chapter:c.id,stage:c.stage||c.label||c.name||c.id,cap:c.cap,lv:c.lv,until:c.until||c.desc||'',noCap:c.noCap||c.cap===0||c.cap===null});
+    }
+   }
+  }
+ }
+ return out;
+}
+
+const CAPS=normalizeRows();
+const REGIONS=(Array.isArray(D.regions)&&D.regions.length)?D.regions.filter(r=>r&&r.id!=='all'):[...new Set(CAPS.map(c=>c.region||'unova'))].map(id=>({id,name:id.charAt(0).toUpperCase()+id.slice(1),chapters:[]}));
+
+let st={reg:'all',ch:'all'};
+const regBar=document.getElementById('regBar'),chBar=document.getElementById('chapterBar'),chWrap=document.getElementById('chapterWrap');
+for(const r of REGIONS){
+ const b=document.createElement('button');b.className='chip';b.dataset.reg=r.id;b.setAttribute('aria-pressed','false');b.textContent=r.name||r.label||r.id;
+ regBar.appendChild(b);
+}
+
+function activeChapters(){
+ if(st.reg==='all'){
+  const seen=new Map();
+  for(const r of REGIONS){
+   for(const c of (r.chapters||[])){
+    if(!c||c.id==='all')continue;
+    const nk=normCh(c.id);
+    if(!seen.has(nk))seen.set(nk,{id:c.id,label:c.label||c.name||c.stage||c.id});
+   }
+  }
+  return [...seen.values()];
+ }
+ const r=REGIONS.find(x=>x.id===st.reg);
+ if(r&&Array.isArray(r.chapters)&&r.chapters.length){
+  return r.chapters.filter(c=>c&&c.id!=='all').map(c=>({id:c.id,label:c.label||c.name||c.stage||c.id}));
+ }
+ return CAPS.filter(c=>(c.region||'unova')===st.reg&&(c.chapter||c.ch)).map(c=>({id:c.chapter||c.ch,label:c.stage||c.chapter||c.ch}));
+}
+
+function buildChapterBar(){
+ const chs=activeChapters();
+ chBar.querySelectorAll('button').forEach(x=>x.remove());
+ chWrap.hidden=!chs.length;
+ if(!chs.length){st.ch='all';return}
+ const allBtn=document.createElement('button');allBtn.className='chip';allBtn.dataset.ch='all';allBtn.textContent=UI.all;
+ chBar.appendChild(allBtn);
+ let matched=st.ch==='all';
+ for(const c of chs){
+  const b=document.createElement('button');b.className='chip';b.dataset.ch=c.id;b.textContent=c.label;
+  if(normCh(c.id)===normCh(st.ch)){st.ch=c.id;matched=true}
+  chBar.appendChild(b);
+ }
+ if(!matched)st.ch='all';
+ chBar.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',normCh(b.dataset.ch)===normCh(st.ch)));
+}
+
+function render(){
+ const wantCh=normCh(st.ch);
+ const visRegs=st.reg==='all'?REGIONS:REGIONS.filter(r=>r.id===st.reg);
+ const out=[];
+ for(const r of visRegs){
+  const rows=CAPS.filter(x=>{
+   const xReg=x.region||'unova';
+   if(xReg!==r.id)return false;
+   if(st.ch!=='all'){
+    const xCh=normCh(x.chapter||x.ch||x.id||'');
+    if(xCh!==wantCh)return false;
+   }
+   return true;
+  });
+  if(!rows.length)continue;
+  const heading=r.title||(r.name?(r.name+' · '+UI.cardTitle):UI.cardTitle);
+  const lis=rows.map(row=>{
+   const stage=row.stage||row.label||row.name||row.chapter||row.ch||'';
+   const isNc=Boolean(row.noCap||row.nocap||row.cap===0||(row.cap===null&&!row.lv));
+   const lvTxt=row.lv||(isNc?UI.noCap:(row.cap!=null?'Lv '+row.cap:''));
+   const until=row.until||row.desc||'';
+   const targetCh=row.trainerCh!==undefined?row.trainerCh:(row.chapter||row.ch||'');
+   const targetReg=row.region||r.id||'unova';
+   const isPost=normCh(targetCh)==='postleague';
+   const link=(targetCh&&row.link!==false)?`<a class="go" href="${TR}" data-trreg="${e(targetReg)}" data-trch="${e(targetCh)}" data-trph="${isPost?'post':'pre'}">${UI.trBtn}</a>`:'';
+   return `<li><span class="stage">${e(stage)}</span><span class="lvpill${isNc?' nocap':''}">${e(lvTxt)}</span><span class="until">${e(until)}</span>${link}</li>`;
+  }).join('');
+  out.push(`<section class="card"><h2>${e(heading)}</h2><ul class="clist">${lis}</ul></section>`);
+ }
+ document.getElementById('cards').innerHTML=out.length?out.join(''):`<p class="empty">${UI.empty}</p>`;
+}
+
+regBar.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-reg]');if(!b)return;
+ st.reg=b.dataset.reg;
+ regBar.querySelectorAll('[data-reg]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ buildChapterBar();render();
+});
+chBar.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-ch]');if(!b)return;
+ st.ch=b.dataset.ch;
+ chBar.querySelectorAll('[data-ch]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ render();
+});
+document.getElementById('cards').addEventListener('click',ev=>{
+ const a=ev.target.closest('a.go[data-trch]');if(!a)return;
+ try{localStorage.setItem('bb2_tr_state',JSON.stringify({reg:a.dataset.trreg,ph:a.dataset.trph,ch:a.dataset.trch,st:'0',md:'normal'}))}catch(err){}
+});
+
+buildChapterBar();render();
+})();
+</script>
+</body></html>

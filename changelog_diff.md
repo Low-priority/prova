@@ -1,0 +1,333 @@
+# Changelog Diff: 1.0.8 → 1.0.9
+
+Generated: 2026-12-04T12:14:32.323Z
+
+## Moves (0 added, 0 modified)
+- No changes.
+
+## Abilities (0 added, 0 modified)
+- No changes.
+
+## Pokémon & Forms (0 added, 555 modified)
+### Modified Pokémon / Forms
+- **19-1 Alolan Rattata**: TMs
+- **20-1 Alolan Raticate**: TMs
+- **25-1 Cosplay Pikachu**: TMs
+- **25-2 Pikachu Rock Star**: TMs
+- **25-3 Pikachu Belle**: TMs
+- **25-4 Pikachu Pop Star**: TMs
+- **25-5 Pikachu Ph.D.**: TMs
+- **25-6 Pikachu Libre**: TMs
+- **25-7 Original Cap Pikachu**: TMs, tutors
+- **25-8 Hoenn Cap Pikachu**: TMs, tutors
+- **25-9 Sinnoh Cap Pikachu**: TMs, tutors
+- **25-10 Unova Cap Pikachu**: TMs, tutors
+- **25-11 Kalos Cap Pikachu**: TMs, tutors
+- **25-12 Alola Cap Pikachu**: TMs, tutors
+- **25-13 Partner Cap Pikachu**: TMs, tutors
+- **25-14 World Cap Pikachu**: TMs, tutors
+- **26-1 Alolan Raichu**: TMs, tutors
+- **27-1 Alolan Sandshrew**: TMs, tutors
+- **28-1 Alolan Sandslash**: TMs, tutors
+- **37-1 Alolan Vulpix**: TMs, tutors
+- **38-1 Alolan Ninetales**: TMs, tutors
+- **50-1 Alolan Diglett**: TMs, tutors
+- **51-1 Alolan Dugtrio**: TMs, tutors
+- **52-1 Alolan Meowth**: TMs, tutors
+- **52-2 Galarian Meowth**: TMs, tutors
+- **53-1 Alolan Persian**: TMs, tutors
+- **58-1 Hisuian Growlithe**: TMs, tutors
+- **59-1 Hisuian Arcanine**: TMs, tutors
+- **74-1 Alolan Geodude**: TMs, tutors
+- **75-1 Alolan Graveler**: TMs, tutors
+- **76-1 Alolan Golem**: TMs, tutors
+- **77-1 Galarian Ponyta**: TMs
+- **78-1 Galarian Rapidash**: TMs
+- **79-1 Galarian Slowpoke**: TMs, tutors
+- **80-1 Galarian Slowbro**: TMs, tutors
+- **83-1 Galarian Farfetch’d**: TMs
+- **88-1 Alolan Grimer**: TMs, tutors
+- **89-1 Alolan Muk**: TMs, tutors
+- **100-1 Hisuian Voltorb**: TMs, tutors
+- **101-1 Hisuian Electrode**: TMs, tutors
+- **103-1 Alolan Exeggutor**: TMs, tutors
+- **105-1 Alolan Marowak**: TMs, tutors
+- **110-1 Galarian Weezing**: TMs, tutors
+- **122-1 Galarian Mr. Mime**: TMs
+- **128-1 Paldean Tauros (Combat Breed)**: TMs, tutors
+- **128-2 Paldean Tauros (Blaze Breed)**: TMs, tutors
+- **128-3 Paldean Tauros (Aqua Breed)**: TMs, tutors
+- **144-1 Galarian Articuno**: TMs, tutors
+- **145-1 Galarian Zapdos**: TMs, tutors
+- **146-1 Galarian Moltres**: TMs, tutors
+- **157-1 Hisuian Typhlosion**: TMs, tutors
+- **194-1 Paldean Wooper**: TMs, tutors
+- **199-1 Galarian Slowking**: TMs, tutors
+- **211-1 Hisuian Qwilfish**: TMs, tutors
+- **215-1 Hisuian Sneasel**: TMs, tutors
+- **222-1 Galarian Corsola**: TMs
+- **263-1 Galarian Zigzagoon**: TMs
+- **264-1 Galarian Linoone**: TMs
+- **483-1 Origin Dialga**: TMs, tutors
+- **484-1 Origin Palkia**: TMs, tutors
+- **493-17 Fairy Arceus**: TMs, tutors
+- **503-1 Hisuian Samurott**: TMs, tutors
+- **549-1 Hisuian Lilligant**: TMs, tutors
+- **550-2 White-Striped Basculin**: TMs, tutors
+- **554-1 Galarian Darumaka**: TMs
+- **555-2 Standard Galarian Darmanitan**: TMs
+- **562-1 Galarian Yamask**: TMs
+- **570-1 Hisuian Zorua**: TMs, tutors
+- **571-1 Hisuian Zoroark**: TMs, tutors
+- **618-1 Galarian Stunfisk**: TMs
+- **628-1 Hisuian Braviary**: TMs, tutors
+- **809-0 Chespin**: TMs, tutors
+- **810-0 Quilladin**: TMs, tutors
+- **811-0 Chesnaught**: TMs, tutors
+- **811-1 Mega Chesnaught**: TMs, tutors
+- **812-0 Fennekin**: TMs, tutors
+- **813-0 Braixen**: TMs, tutors
+- **814-0 Delphox**: TMs, tutors
+- **814-1 Mega Delphox**: TMs, tutors
+- **710-0 Froakie**: TMs, tutors
+- **711-0 Frogadier**: TMs, tutors
+- **712-0 Greninja**: TMs, tutors
+- **712-1 Mega Greninja**: TMs, tutors
+- **712-2 Battle Bond Greninja**: TMs
+- **712-3 Ash’s Greninja**: TMs, tutors
+- **769-0 Bunnelby**: TMs, tutors
+- **770-0 Diggersby**: TMs, tutors
+- **713-0 Fletchling**: TMs, tutors
+- **714-0 Fletchinder**: TMs, tutors
+- **715-0 Talonflame**: TMs, tutors
+- **883-0 Scatterbug**: tutors
+- **884-0 Spewpa**: tutors
+- **885-0 Vivillon**: TMs, tutors
+- **801-0 Litleo**: TMs, tutors
+- **802-0 Pyroar**: TMs, tutors
+- **802-1 Mega Pyroar**: TMs, tutors
+- **716-0 Flabébé**: TMs, tutors
+- **717-0 Floette**: TMs, tutors
+- **717-5 Eternal Floette**: TMs
+- **717-6 Mega Floette**: TMs, tutors
+- **718-0 Florges**: TMs, tutors
+- **751-0 Skiddo**: TMs, tutors
+- **752-0 Gogoat**: TMs, tutors
+- **719-0 Pancham**: TMs, tutors
+- **720-0 Pangoro**: TMs, tutors
+- **915-0 Furfrou**: TMs, tutors
+- **867-0 Espurr**: TMs, tutors
+- **868-0 Meowstic**: TMs, tutors
+- **868-1 Female Meowstic**: TMs, tutors
+- **868-2 Mega Meowstic (Male)**: TMs, tutors
+- **868-3 Mega Meowstic (Female)**: TMs, tutors
+- **901-0 Honedge**: TMs, tutors
+- **902-0 Doublade**: TMs, tutors
+- **903-0 Aegislash**: TMs, tutors
+- **903-1 Blade Aegislash**: TMs, tutors
+- **775-0 Spritzee**: TMs, tutors
+- **776-0 Aromatisse**: TMs, tutors
+- **782-0 Swirlix**: TMs, tutors
+- **783-0 Slurpuff**: TMs, tutors
+- **815-0 Inkay**: TMs, tutors
+- **816-0 Malamar**: TMs, tutors
+- **816-1 Mega Malamar**: TMs, tutors
+- **947-0 Binacle**: TMs, tutors
+- **948-0 Barbaracle**: TMs, tutors
+- **948-1 Mega Barbaracle**: TMs, tutors
+- **737-0 Skrelp**: TMs, tutors
+- **738-0 Dragalge**: TMs, tutors
+- **738-1 Mega Dragalge**: TMs, tutors
+- **860-0 Clauncher**: TMs, tutors
+- **861-0 Clawitzer**: TMs, tutors
+- **803-0 Helioptile**: TMs, tutors
+- **804-0 Heliolisk**: TMs, tutors
+- **894-0 Tyrunt**: TMs, tutors
+- **895-0 Tyrantrum**: TMs, tutors
+- **963-0 Amaura**: TMs, tutors
+- **964-0 Aurorus**: TMs, tutors
+- **923-0 Sylveon**: TMs, tutors
+- **922-0 Hawlucha**: TMs, tutors
+- **922-1 Mega Hawlucha**: TMs, tutors
+- **787-0 Dedenne**: TMs, tutors
+- **879-0 Carbink**: TMs, tutors
+- **874-0 Goomy**: TMs, tutors
+- **875-0 Sliggoo**: TMs, tutors
+- **875-1 Hisuian Sliggoo**: TMs, tutors
+- **876-0 Goodra**: TMs, tutors
+- **876-1 Hisuian Goodra**: TMs, tutors
+- **847-0 Klefki**: TMs, tutors
+- **918-0 Phantump**: TMs, tutors
+- **919-0 Trevenant**: TMs, tutors
+- **916-0 Pumpkaboo**: TMs, tutors
+
+## Tutors & TMs (0 new tutors, 0 TM/HM changes)
+- No changes.
+
+## Wild Zones (0 added, 17 modified)
+- **Relic Passage**: encounter tables updated
+- **Clay Tunnel**: encounter tables updated
+- **Dragonspiral Tower**: encounter tables updated
+- **Dragonspiral Tower**: encounter tables updated
+- **Dragonspiral Tower**: encounter tables updated
+- **Burned Tower**: encounter tables updated
+- **Sprout Tower**: encounter tables updated
+- **Dark Cave**: encounter tables updated
+- **Ruins of Alph**: encounter tables updated
+- **Union Cave**: encounter tables updated
+- **Union Cave**: encounter tables updated
+- **Mt. Mortar**: encounter tables updated
+- **Mt. Mortar**: encounter tables updated
+- **Mt. Mortar**: encounter tables updated
+- **Victory Road (Johto)**: encounter tables updated
+- **Ice Path**: encounter tables updated
+- **Whirl Islands**: encounter tables updated
+
+## Trainers (0 added, 147 modified)
+- **Route 20**: Pokémon Ranger Bret
+- **Floccesy Town**: Pokémon Trainer Alder
+- **Castelia City**: Roughneck Ricky
+- **Route 4**: Roughneck Silvester
+- **Desert Resort**: Backpacker Clara
+- **Desert Resort**: Pokémon Ranger Jaden
+- **Nimbasa City**: Team Plasma Grunt
+- **Plasma Frigate (Driftveil)**: Team Plasma Grunt
+- **Chargestone Cave**: Doctor Kit
+- **Celestial Tower**: School Kid Alberta
+- **Celestial Tower**: Pokéfan Jude
+- **Celestial Tower**: Psychic Bryce
+- **Celestial Tower**: Psychic Sarah
+- **Reversal Mountain**: Pokémon Ranger Eliza
+- **Reversal Mountain**: Doctor Derek
+- **Strange House**: Psychic Lynette
+- **Undella Town**: Pokémon Trainer Cynthia
+- **Route 14**: Gentleman Sheldon
+- **Route 14**: Battle Girl Glinda
+- **Seaside Cave**: Team Plasma Colress
+- **Village Bridge**: Baker Chris
+- **Route 11**: Pokémon Ranger Thalia
+- **Shopping Mall**: Waiter Lou
+- **Route 10**: Black Belt Corey
+- **Route 10**: Ace Trainer Cheyenne
+- **Route 10**: Veteran Karla
+- **Opelucid Gym**: Veteran Jerry
+- **Opelucid City**: Team Plasma Grunt #1
+- **Route 21**: Swimmer ♂ Harold
+- **Route 21**: Doctor Braid
+- **Humilau Gym**: Ace Trainer Melina
+- **Plasma Frigate (Route 21)**: Team Plasma Grunt #1
+- **Plasma Frigate (Route 21)**: Team Plasma Grunt #2
+- **Plasma Frigate (Route 21)**: Team Plasma Grunt #3
+- **Plasma Frigate (Route 21)**: Team Plasma Grunt #4
+- **Plasma Frigate (Route 21)**: Team Plasma Grunt #5
+- **Plasma Frigate (Giant Chasm)**: Team Plasma Grunt #1
+- **Plasma Frigate (Giant Chasm)**: Team Plasma Grunt #2
+- **Plasma Frigate (Giant Chasm)**: Team Plasma Grunt #3
+- **Plasma Frigate (Giant Chasm)**: Team Plasma Grunt #4
+- **Plasma Frigate (Giant Chasm)**: Team Plasma Grunt #3
+- **Plasma Frigate (Giant Chasm)**: Doctor Julius
+- **Giant Chasm**: Team Plasma Ghetsis
+- **Route 23**: Pokémon Ranger Steve
+- **Abundant Shrine**: Youngster Wes
+- **Victory Road**: Ace Trainer Jamie
+- **Victory Road**: Psychic Al
+- **Victory Road**: Doctor Logan
+- **Victory Road**: Ace Trainer Chandra
+- **Pokémon League**: Elite Four Shauntal
+- **Pokémon League**: Elite Four Marshal
+- **Pokémon League**: Champion Iris
+- **Pokémon League rematch**: Elite Four Shauntal
+- **Pokémon League rematch**: Champion Iris
+- **Route 15**: Pokéfan Elliot
+- **Route 15**: Backpacker Talon
+- **Pinwheel Forest: inner forest**: Youngster Nicholas
+- **Pinwheel Forest: inner forest**: Preschooler Samantha
+- **Pinwheel Forest: outer forest**: Battle Girl Lee
+- **Route 3**: Lass Shannon
+- **Route 3**: School Kid Edgar
+- **Route 3**: Preschooler Buster
+- **Wellspring Cave**: Black Belt Edward
+- **Striaton City**: Ace Trainer Dusty
+- **Striaton City**: Pokémon Trainer Chili
+- **Striaton City**: Pokémon Trainer Cress
+- **Striaton City**: Pokémon Trainer Cilan
+- **Striaton City**: ⒆⒇ Trainer Gladion
+- **Dreamyard**: School Kid William
+- **Dreamyard**: Team Skull Grunt #1
+- **Dreamyard**: Team Skull Grunt #2
+- **Dreamyard**: Team Skull Grunt #3
+- **Dreamyard**: Team Skull Grunt #2
+- **Dreamyard**: Team Skull Grunt #3
+- **Route 2**: Veteran Rayne
+- **Route 1**: Backpacker Shane
+- **Route 1**: Pokémon Ranger Audra
+- **Route 1**: Pokémon Trainer Bianca
+- **Route 17**: Swimmer ♂ Wright
+- **Route 17**: Swimmer ♂ Jeffery
+- **P2 Laboratory**: Scientist Dudley
+- **P2 Laboratory**: Aether President Lusamine
+- **Twist Mountain**: Worker Patton
+- **Twist Mountain**: Veteran Zach
+- **Twist Mountain**: Veteran Julia
+- **Twist Mountain**: Nurse Carol
+- **Clay Tunnel**: Hiker Manuel
+- **Clay Tunnel**: Worker Herman
+- **Clay Tunnel**: Worker Leo
+- **Clay Tunnel**: Worker Brand
+- **Icirrus City**: Team Plasma Shadow
+- **Icirrus City**: Team Plasma Shadow
+- **Icirrus City**: Brycen Brycen
+- **Distortion World**: Galactic Boss Cyrus
+- **Ultra Deep Sea**: Mother Beast Lusamine
+- **Olivine Lighthouse**: Sailor Kent
+- **Olivine Lighthouse**: Sailor Roberto
+- **Route 40**: Swimmer♀ Elaine
+- **Route 41**: Swimmer♂ Matthew
+- **Cianwood City**: Black Belt Lung
+- **Route 38**: Beauty Valerie
+- **Route 38**: School Kid Chad
+- **Ecruteak City**: Medium Georgina
+- **Ecruteak City**: Team Rocket Grunt
+- **Ecruteak City**: Kimono Girl Miki
+- **Ecruteak City**: Leader Morty
+- **Burned Tower**: Firebreather Richard
+- **Burned Tower**: Firebreather Ned
+- **Route 37**: Psychic Greg
+- **Route 37**: Beauty Kassandra
+- **Sprout Tower**: Elder Li
+- **Route 29**: Veteran Gerard
+- **Route 32**: Youngster Albert
+- **Route 32**: Bird Keeper Peter
+- **Union Cave**: Firebreather Bill
+- **Union Cave**: Firebreather Ray
+- **Union Cave**: Hiker Phillip
+- **Union Cave**: Hiker Leonard
+- **Union Cave**: Ace Trainer Nick
+- **Route 35**: Picnicker Kim
+- **Route 35**: Harlequin Irwin
+- **Goldenrod City**: Lass Carrie
+- **Goldenrod City**: Team Flare Grunt #1
+- **Goldenrod City**: Team Flare Grunt #2
+- **Goldenrod City**: Team Flare Grunt #3
+- **Goldenrod City**: Team Flare Grunt #4
+- **Goldenrod City**: Team Flare Grunt #7
+- **Goldenrod City**: Team Flare Grunt #9
+- **Goldenrod City**: Team Flare Grunt #3
+- **Goldenrod City**: Scientist Orson
+- **Goldenrod City**: Team Flare Boss Lysandre #1
+- **Mt. Mortar**: Super Nerd Hugh
+- **Mt. Mortar**: Black Belt Kiyo
+- **Lake of Rage**: Ace Trainer Lois
+- **Mahogany Town**: Boarder Gerardo
+- **Mahogany Town**: Team Flare Grunt #1
+- **Mahogany Town**: Team Flare Grunt #2
+- **Mahogany Town**: Team Flare Grunt #3
+- **Mahogany Town**: Team Flare Grunt #4
+- **Route 44**: Ace Trainer Cybil
+- **Blackthorn City**: Team Rocket Grunt
+- **Blackthorn City**: Ace Trainer Paulo
+- **Blackthorn City**: Ace Trainer Cody
+- **Dragon's Den**: Twins Clea & Gil
+- **Route 45**: Hiker Erik
+- **Route 27**: Ace Trainer Megan
+- **Route 27**: Psychic Eli

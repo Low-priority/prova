@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundless Black 2: Allenatori (IT)</title>
+<meta name="theme-color" content="#5aa9ff">
+<style>
+:root{color-scheme:dark;
+ --bg:#15171c;--card:#1f232b;--ink:#e6e8ec;--muted:#9aa3b2;--line:#2e3440;--head:#262b35;--head-ink:#f2f4f7;
+ --bar:#15171c;--bar-ink:#e6e8ec;--soft:#262b34;--pic:#2a2f38;--accent:#5aa9ff;--fill:#2b6cd4;
+ --common:#1f3d2c;--common-ink:#a8e6bf;--rare:#45361a;--rare-ink:#f0d49a;--very-rare:#4a2422;--very-rare-ink:#f5bdb3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);padding:20px 16px 48px;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-20px -16px 16px;padding:12px 16px;background:var(--bar);border-bottom:1px solid var(--line)}
+.brand{margin-right:auto;display:flex;flex-direction:column;gap:2px}
+.brand .hack{font-weight:800;font-size:18px;color:var(--ink)}
+.brand .cred{font-size:12px;color:var(--muted)}
+.brand .cred a{color:var(--accent);text-decoration:none;font-weight:700}
+.brand .cred a:hover{text-decoration:underline}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px}
+.tabs a,.tabs button{all:unset;cursor:pointer;padding:7px 14px;border-radius:9px;font-weight:700;font-size:14px;color:var(--ink);opacity:.8;white-space:nowrap}
+.tabs a:hover,.tabs button:hover{opacity:1}
+.tabs a[aria-current="page"],.tabs button[aria-selected="true"]{background:var(--fill);color:#fff;opacity:1}
+.tabs span{font-size:12px;opacity:.75;margin-left:6px}
+.langsw{display:flex;gap:3px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px}
+.langsw a{text-decoration:none;padding:6px 11px;border-radius:8px;font-weight:800;font-size:13px;color:var(--ink);opacity:.75}
+.langsw a:hover{opacity:1}
+.langsw a[aria-current="page"]{background:var(--fill);color:#fff;opacity:1}
+main{max-width:1180px;margin:0 auto}
+.filters{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 10px;align-items:center}
+.bar{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px;flex-wrap:wrap}
+.bar span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 6px}
+.chip{all:unset;cursor:pointer;padding:6px 11px;border-radius:9px;font-weight:700;font-size:13px;color:var(--ink);opacity:.8;white-space:nowrap}
+.chip:hover{opacity:1}
+.chip[aria-pressed="true"]{background:var(--fill);color:#fff;opacity:1}
+.qbox{flex:1 1 220px;max-width:340px;font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.note{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.45}
+.note b{color:var(--ink)}
+.zones{display:flex;flex-direction:column;gap:18px}
+.place{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;content-visibility:auto;contain-intrinsic-size:auto 320px}
+.place>h2{margin:0;padding:12px 18px;background:var(--head);color:var(--head-ink);font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px}
+.place>h2 small{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}
+.trainer{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.trainer.boss{grid-column:1/-1;border-color:var(--accent);box-shadow:0 0 0 1px rgba(90,169,255,.25)}
+.trainer.ally{border-color:#30a46c}
+.who{display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--soft);flex-wrap:wrap}
+.who .pic{height:48px;width:48px;flex:0 0 48px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--pic)}
+.who .pic img{max-width:48px;max-height:48px;image-rendering:pixelated;object-fit:contain}
+.tclass{margin:0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tname{margin:0;font-size:16px;font-weight:800}
+.who .tclass::after{content:" · "}
+.badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge.cap{background:var(--rare);color:var(--rare-ink)}
+.badge.bossb{background:var(--fill);color:#fff}
+.badge.dbl{background:#6e2b4b;color:#ffd0e5}
+.badge.allyb{background:var(--common);color:var(--common-ink)}
+.badge.tag{background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.vchips{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.vchip{font:inherit;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.vchip[aria-pressed="true"]{background:var(--fill);color:#fff;border-color:var(--fill)}
+.party-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+.trainer.boss .party-grid{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
+.poke{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.poke .top{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 5px}
+.poke .pic{height:60px;width:60px;flex:0 0 60px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--pic)}
+.poke .pic img{image-rendering:pixelated;max-width:58px;max-height:58px;object-fit:contain}
+.info{min-width:0;flex:1}
+.pname{margin:0;font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.owner{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#ffd0e5;background:#6e2b4b;padding:1px 6px;border-radius:999px;margin-left:auto}
+.plv{font-weight:700;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.types{margin:3px 0;display:flex;gap:4px;flex-wrap:wrap}
+.type{font-size:10px;font-weight:800;color:#fff;background:var(--t);padding:1px 6px;border-radius:999px;text-shadow:0 1px 0 rgb(0 0 0/.25)}
+.facts{margin:0;font-size:12px;font-weight:600;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 6px}
+.held{background:var(--rare);color:var(--rare-ink);padding:0 6px;border-radius:999px;font-weight:700}
+.pmoves{list-style:none;margin:0;padding:5px 8px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:1px 8px}
+.pmoves li{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--t);flex:0 0 auto}
+.stbl{width:100%;border-collapse:collapse;font-size:11px;border-top:1px solid var(--line);background:var(--bg);font-variant-numeric:tabular-nums}
+.stbl th,.stbl td{padding:2px 4px;text-align:right;border-bottom:1px solid rgba(46,52,64,.5)}
+.stbl th:first-child,.stbl td:first-child{text-align:left;padding-left:8px;color:var(--muted);font-weight:800;text-transform:uppercase;font-size:10px}
+.stbl th{color:var(--muted);font-size:10px;font-weight:700}
+.stbl tr.tot td{color:var(--ink);font-weight:800;border-bottom:0}
+.empty{color:var(--muted);font-weight:600;padding:24px 4px}
+.capline{display:flex;align-items:center;gap:12px;margin:2px 0;color:var(--rare-ink);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.capline::before,.capline::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--rare-ink),transparent);opacity:.45}
+.capline span{background:var(--rare);color:var(--rare-ink);padding:4px 14px;border-radius:999px;border:1px solid rgba(240,212,154,.35);white-space:nowrap}
+.capline.next{color:#9ecaff}
+.capline.next::before,.capline.next::after{background:linear-gradient(90deg,transparent,#5aa9ff,transparent);opacity:.55}
+.capline.next span{background:#183359;color:#b8dbff;border-color:rgba(90,169,255,.45)}
+.hcap{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--rare);color:var(--rare-ink);letter-spacing:.04em}
+@media (max-width:860px){.tgrid{grid-template-columns:1fr}.party-grid{grid-template-columns:1fr}}
+.ftog{all:unset;cursor:pointer;padding:6px 13px;border-radius:11px;font-weight:800;font-size:13px;background:var(--card);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.ftog:hover{border-color:var(--accent)}
+.ftog[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:#fff}
+.fsticky{position:sticky;top:var(--top-h,58px);z-index:4;background:var(--bg);padding:8px 0 4px;margin:-8px 0 12px;border-bottom:1px solid var(--line)}
+
+.fact.ha{color:#f0d49a}
+.habadge{background:#3d2852;color:#e2c4ff;padding:0 5px;border-radius:999px;font-size:10px;font-weight:800;margin-left:3px;vertical-align:1px}
+.nat{background:var(--soft);color:var(--ink);border:1px solid var(--line);padding:0 6px;border-radius:999px;font-weight:700}
+.stbl td.natp{color:#6ee7a0}
+.stbl td.natm{color:#ff948a}</style><script src="i18n.js"></script>
+</head><body>
+<header class="topbar"><div class="brand"><span class="hack">Boundless Black 2 · Allenatori</span><span class="cred">Estratto direttamente da Boundless Black 2 <span id="verBadge">v1.0.8</span> · <a href="https://magickappy.github.io/boundless-black-2/docs/" target="_blank" rel="noopener">Prendendo ispirazione e adattando dalla guida di magickappy</a></span></div>
+<button class="ftog" id="ftog" aria-pressed="true">Filtri ▾</button><nav class="tabs"><a href="it.html">Pokédex</a><a href="locations_it.html">Luoghi</a><a href="wild_it.html">Selvatici</a><a href="tutors_it.html">Tutor & MT/MN</a><a href="trainers_it.html" aria-current="page">Allenatori<span id="ntr"></span></a><a href="items_it.html">Strumenti Chiave</a><a href="venues_it.html">Arene & Tornei</a><a href="caps_it.html">Level Cap</a></nav>
+<nav class="langsw" aria-label="Language"><a href="trainers.html">EN</a><a href="trainers_it.html" aria-current="page">IT</a></nav></header>
+
+<main>
+<div class="fsticky" id="fsticky">
+<div class="filters">
+ <div class="bar" id="regBar"><span>Regione</span>
+  <button class="chip" data-reg="all" aria-pressed="false">Tutte</button>
+ </div>
+ <div class="bar" id="starterBar"><span>Starter</span>
+  <button class="chip" data-st="0" aria-pressed="true">Snivy</button>
+  <button class="chip" data-st="1" aria-pressed="false">Tepig</button>
+  <button class="chip" data-st="2" aria-pressed="false">Oshawott</button>
+ </div>
+ <div class="bar" id="modeBar"><span>Modalità</span>
+  <button class="chip" data-md="easy" aria-pressed="false">Facile</button>
+  <button class="chip" data-md="normal" aria-pressed="true">Normale</button>
+  <button class="chip" data-md="challenge" aria-pressed="false">Sfida</button>
+ </div>
+ <input type="search" id="q" class="qbox" placeholder="Cerca allenatore, zona, Pokémon o mossa…" autocomplete="off">
+</div>
+
+<div class="filters" id="chapterWrap">
+ <div class="bar" id="chapterBar"><span>Capitolo</span></div>
+</div>
+
+</div>
+<div class="zones" id="zones"></div>
+</main>
+
+<script>
+(async function initPage(){
+const IMG='https://magickappy.github.io/boundless-black-2/docs/img/',ONLINE='https://magickappy.github.io/boundless-black-2/docs/img/';
+const UI={"stats":["PS","Att","Dif","Att.Sp","Dif.Sp","Vel"],"tot":"Tot","boss":"Boss","with":"con","curCap":"Level Cap Attuale","newCap":"Nuovo Level Cap Sbloccato","noCap":"Nessun Level Cap · Post-Lega","bt":{"Double":"Doppio","Triple":"Triplo","Rotation":"Rotazione"},"empty":"Nessun allenatore trovato con i filtri attuali."};
+const ALL_LBL="Tutte",HA_TITLE="Abilità Nascosta";
+const LANG="it",PAGE="trainers";
+const e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let manifest={version:'1.0.8',buildHash:'dev'},hasManifest=false;
+try{
+ const mr=await fetch('./data/manifest.json',{cache:'no-store'});
+ if(mr.ok){manifest=await mr.json();hasManifest=true;}
+}catch(err){}
+const vb=document.getElementById('verBadge');
+if(vb&&manifest&&manifest.version)vb.textContent='v'+String(manifest.version).replace(/^v/i,'');
+let D;
+try{
+ const V=encodeURIComponent(manifest.buildHash||manifest.version||'1.0.8');
+ const dr=await fetch(`./data/en/${PAGE}.json?v=${V}`);
+ if(!dr.ok)throw new Error('HTTP '+dr.status);
+ D=await dr.json();
+ if(LANG!=='en'){
+  const tr=await fetch(`./data/i18n/${LANG}.json?v=${V}`);
+  if(!tr.ok)throw new Error('i18n HTTP '+tr.status);
+  D=BB2I18N.translatePage(PAGE,D,await tr.json()).data;
+ }
+ if(!hasManifest&&vb&&D&&D.version)vb.textContent='v'+String(D.version).replace(/^v/i,'');
+}catch(err){
+ const box=document.getElementById("zones");
+ if(box)box.innerHTML=`<p class="empty">Serve questa cartella tramite un server HTTP o GitHub Pages per caricare data/*.json.<br><small>${e(err&&err.message?err.message:String(err))}</small></p>`;
+ return;
+}
+const normCh=c=>{const s=String(c||'').toLowerCase().replace(/[\s_-]+/g,'');return s==='post'?'postleague':s};
+function getRegions(it){
+ if(Array.isArray(it.regions))return it.regions.map(String);
+ if(it.region)return Array.isArray(it.region)?it.region.map(String):String(it.region).split(/\s+/).filter(Boolean);
+ const ph=String(it.phase||it.ph||'').split(/\s+/).filter(Boolean);
+ const res=[];
+ if(ph.includes('pre')||ph.includes('post')||!ph.length)res.push('unova');
+ if(ph.includes('johto'))res.push('johto');
+ if(ph.includes('warp'))res.push('warp');
+ return res.length?res:['unova'];
+}
+function getChapters(it){
+ if(Array.isArray(it.chapters))return it.chapters.map(String);
+ if(it.chapter)return Array.isArray(it.chapter)?it.chapter.map(String):String(it.chapter).split(/\s+/).filter(Boolean);
+ if(it.ch)return String(it.ch).split(/\s+/).filter(Boolean);
+ const ph=String(it.phase||it.ph||'').split(/\s+/).filter(Boolean);
+ if(ph.includes('post')&&!ph.includes('pre'))return ['post_league'];
+ if(ph.includes('warp'))return ['warp'];
+ return [];
+}
+const NAT_MAP={
+ hardy:[0,0],ardita:[0,0],docile:[0,0],serious:[0,0],seria:[0,0],bashful:[0,0],ritrosa:[0,0],quirky:[0,0],furba:[0,0],
+ lonely:[1,2],schiva:[1,2],brave:[1,5],audace:[1,5],adamant:[1,3],decisa:[1,3],naughty:[1,4],birbona:[1,4],
+ bold:[2,1],sicura:[2,1],relaxed:[2,5],placida:[2,5],impish:[2,3],scaltra:[2,3],lax:[2,4],fiacca:[2,4],
+ timid:[5,1],timida:[5,1],hasty:[5,2],lesta:[5,2],jolly:[5,3],allegra:[5,3],naive:[5,4],ingenua:[5,4],
+ modest:[3,1],modesta:[3,1],mild:[3,2],mite:[3,2],quiet:[3,5],quieta:[3,5],rash:[3,4],ardente:[3,4],
+ calm:[4,1],calma:[4,1],gentle:[4,2],gentile:[4,2],sassy:[4,5],vivace:[4,5],careful:[4,3],cauta:[4,3]
+};
+function getNatMult(nat,idx){
+ if(!nat||!idx)return 1.0;
+ const pair=NAT_MAP[String(nat).trim().toLowerCase()];
+ if(!pair||pair[0]===0)return 1.0;
+ if(pair[0]===idx)return 1.1;
+ if(pair[1]===idx)return 0.9;
+ return 1.0;
+}
+function calcHp(b,iv,ev,lv){return b===1?1:Math.floor(((2*b+iv+Math.floor(ev/4))*lv)/100)+lv+10}
+function calcSt(b,iv,ev,lv,natMult){
+ const raw=Math.floor(((2*b+iv+Math.floor(ev/4))*lv)/100)+5;
+ if(natMult===1.1)return Math.floor(raw*11/10);
+ if(natMult===0.9)return Math.floor(raw*9/10);
+ return natMult&&natMult!==1?Math.floor(raw*natMult):raw;
+}
+const REGIONS=(Array.isArray(D.regions)&&D.regions.length)?D.regions.filter(r=>r&&r.id!=='all'):[
+  {id:'unova',name:'Unima',chapters:[
+   {id:'g1',label:'Medaglia 1 · Komor',cap:15,nextCap:21,gym:'Palestra di Alisopoli'},
+   {id:'g2',label:'Medaglia 2 · Velia',cap:21,nextCap:28,gym:'Palestra di Zondopoli'},
+   {id:'g3',label:'Medaglia 3 · Artemisio',cap:28,nextCap:34,gym:'Palestra di Austropoli'},
+   {id:'g4',label:'Medaglia 4 · Camelia',cap:34,nextCap:38,gym:'Palestra di Sciroccopoli'},
+   {id:'g5',label:'Medaglia 5 · Rafan + PWT',cap:38,nextCap:45,gym:'Palestra di Libecciopoli'},
+   {id:'g6',label:'Medaglia 6 · Anemone',cap:45,nextCap:53,gym:'Palestra di Ponentopoli'},
+   {id:'g7',label:'Medaglia 7 · Aristide',cap:53,nextCap:58,gym:'Palestra di Boreduopoli'},
+   {id:'g8',label:'Medaglia 8 · Ciprian',cap:58,nextCap:74,gym:'Palestra di Grecalopoli'},
+   {id:'pre_league',label:'Pre-Lega',cap:74},
+   {id:'league',label:'Lega Pokémon',cap:74,nextCap:0,gym:'Lega Pokémon'},
+   {id:'post_league',label:'Post-Lega',cap:0}
+  ]},
+  {id:'johto',name:'Johto',chapters:[]}
+ ];
+const T=D.types,C=D.colours;
+const totalTr=D.zones.reduce((a,z)=>a+z.trainers.length,0);
+document.getElementById('ntr').textContent=totalTr;
+
+let st={reg:REGIONS[0]?REGIONS[0].id:'all',ch:'g1',st:'0',md:'normal',q:''};
+try{
+ const sv=JSON.parse(localStorage.getItem('bb2_tr_state')||'null');
+ if(sv){
+  if(sv.reg)st.reg=sv.reg;
+  else if(sv.ph){
+   if(sv.ph==='johto'){st.reg='johto';st.ch='all'}
+   else if(sv.ph==='post'){st.reg='unova';st.ch='post_league'}
+   else if(sv.ph==='all'){st.reg='all';st.ch='all'}
+   else{st.reg='unova';st.ch=sv.ch||'g1'}
+  }
+  if(sv.reg&&sv.ch)st.ch=sv.ch;
+  if(sv.st!=null)st.st=String(sv.st);
+  if(sv.md)st.md=sv.md;
+ }
+}catch(err){}
+if(st.reg!=='all'&&!REGIONS.some(r=>r.id===st.reg))st.reg=REGIONS[0]?REGIONS[0].id:'all';
+function save(){try{localStorage.setItem('bb2_tr_state',JSON.stringify({reg:st.reg,ch:st.ch,st:st.st,md:st.md}))}catch(err){}}
+
+function activeChapters(){
+ if(st.reg==='all'){
+  const seen=new Map();
+  for(const r of REGIONS){
+   for(const c of (r.chapters||[])){
+    if(!c||c.id==='all')continue;
+    const nk=normCh(c.id);
+    if(!seen.has(nk))seen.set(nk,c);
+   }
+  }
+  return [...seen.values()];
+ }
+ const r=REGIONS.find(x=>x.id===st.reg);
+ return (r&&Array.isArray(r.chapters))?r.chapters.filter(c=>c&&c.id!=='all'):[];
+}
+
+const regBar=document.getElementById('regBar'),chBar=document.getElementById('chapterBar'),chWrap=document.getElementById('chapterWrap');
+for(const r of REGIONS){
+ const b=document.createElement('button');b.className='chip';b.dataset.reg=r.id;b.setAttribute('aria-pressed','false');b.textContent=r.name||r.label||r.id;
+ regBar.appendChild(b);
+}
+
+function buildChapterBar(){
+ const chs=activeChapters();
+ chBar.querySelectorAll('button').forEach(x=>x.remove());
+ if(!chs.length){st.ch='all';return chs}
+ const allBtn=document.createElement('button');allBtn.className='chip';allBtn.dataset.ch='all';allBtn.textContent=ALL_LBL;
+ chBar.appendChild(allBtn);
+ let matched=st.ch==='all';
+ for(const c of chs){
+  const b=document.createElement('button');b.className='chip';b.dataset.ch=c.id;b.textContent=c.label||c.name||c.id;
+  if(normCh(c.id)===normCh(st.ch)){st.ch=c.id;matched=true}
+  chBar.appendChild(b);
+ }
+ if(!matched)st.ch='all';
+ return chs;
+}
+
+function effLv(p){const lv=p.lv||1,dl=p.dl||0;return st.md==='easy'?Math.max(1,lv-dl):st.md==='challenge'?lv+dl:lv}
+
+function renderStats(p,lv){
+ const bs=p.base;if(!bs||bs.length<6)return '';
+ const ivs=Array.isArray(p.ivs)&&p.ivs.length>=6?p.ivs:[0,1,2,3,4,5].map(()=>p.iv!=null?p.iv:0);
+ const evs=Array.isArray(p.evs)&&p.evs.length>=6?p.evs:[0,0,0,0,0,0];
+ const mults=[1,1,2,3,4,5].map((idx,i)=>i===0?1:getNatMult(p.nat,idx));
+ const tot=[
+  calcHp(bs[0],ivs[0],evs[0],lv),
+  calcSt(bs[1],ivs[1],evs[1],lv,mults[1]),
+  calcSt(bs[2],ivs[2],evs[2],lv,mults[2]),
+  calcSt(bs[3],ivs[3],evs[3],lv,mults[3]),
+  calcSt(bs[4],ivs[4],evs[4],lv,mults[4]),
+  calcSt(bs[5],ivs[5],evs[5],lv,mults[5])
+ ];
+ const H=UI.stats;
+ return `<table class="stbl"><tr><th></th>${H.map(x=>`<th>${x}</th>`).join('')}</tr>`+
+  `<tr><td>IV</td>${ivs.map(v=>`<td>${v}</td>`).join('')}</tr>`+
+  `<tr><td>EV</td>${evs.map(v=>`<td>${v}</td>`).join('')}</tr>`+
+  `<tr class="tot"><td>${UI.tot}</td>${tot.map((v,i)=>{const cls=mults[i]>1?' class="natp"':mults[i]<1?' class="natm"':'';return `<td${cls}>${v}</td>`}).join('')}</tr></table>`}
+
+function renderPoke(p,isBoss){
+ const lv=effLv(p);
+ const img=p.img?`<img loading="lazy" src="${IMG}${p.img[0]}" onerror="this.onerror=null;this.src='${ONLINE}${p.img[0]}'" width="${p.img[1]}" height="${p.img[2]}" alt="">`:'';
+ const tys=(p.types||[]).map(t=>`<span class="type" style="--t:${C[t]}">${T[t]}</span>`).join('');
+ let facts='';
+ if(p.abil){
+  const ha=p.abilSlot===3?`<span class="habadge" title="${e(HA_TITLE)}">HA</span>`:'';
+  facts+=`<span class="fact${p.abilSlot===3?' ha':''}">${e(p.abil)}${ha}</span>`;
+ }
+ if(p.nat)facts+=`<span class="nat">${e(p.nat)}</span>`;
+ if(p.item)facts+=`<span class="held">${e(p.item)}</span>`;
+ const mvs=(p.mv||[]).map(([mn,mt])=>`<li><span class="dot" style="--t:${C[mt]||'#888'}" title="${T[mt]||''}"></span>${e(mn)}</li>`).join('');
+ const own=p.owner?`<span class="owner">${e(p.owner)}</span>`:'';
+ const showStats=isBoss||(Array.isArray(p.evs)&&p.evs.some(v=>v>0));
+ return `<div class="poke"><div class="top"><div class="pic">${img}</div><div class="info"><p class="pname"><span>${e(p.name)} <span class="plv">Lv ${lv}</span></span>${own}</p><p class="types">${tys}</p><p class="facts">${facts}</p></div></div><ul class="pmoves">${mvs}</ul>${showStats?renderStats(p,lv):''}</div>`}
+
+function defaultGridIdx(t){
+ if(t.byStarter){const i=t.grids.findIndex(g=>g.v===st.st);return i>=0?i:0}
+ if(t.vchips&&t.vchips.length){
+  const wantMode=st.md==='challenge'?'challenge':'normal';
+  const mc=t.vchips.find(v=>v.mode===wantMode);
+  if(mc){const i=t.grids.findIndex(g=>g.v===mc.pick);if(i>=0)return i}
+  if(normCh(st.ch)==='postleague'){const lc=t.vchips.find(v=>v.late);if(lc){const i=t.grids.findIndex(g=>g.v===lc.pick);if(i>=0)return i}}
+ }
+ return 0}
+
+function renderCard(t,zi,ti){
+ const sp=t.sprite?`<img loading="lazy" src="${IMG}${t.sprite[0]}" onerror="this.onerror=null;this.src='${ONLINE}${t.sprite[0]}'" width="${t.sprite[1]}" height="${t.sprite[2]}" alt="">`:'';
+ const gIdx=defaultGridIdx(t);
+ let badges='';
+ if(t.boss)badges+=`<span class="badge bossb">${UI.boss}</span>`;
+ if(t.bt&&t.bt!=='Single'){
+  let btLbl=UI.bt[t.bt]||t.bt;
+  if(t.btWith)btLbl+=' '+UI.with+' '+t.btWith;
+  badges+=`<span class="badge dbl">${e(btLbl)}</span>`;
+ }
+ if(t.cap)badges+=`<span class="badge cap">${e(t.cap)}</span>`;
+ if(t.tag)badges+=`<span class="badge tag">${e(t.tag)}</span>`;
+ let chips='';
+ if(t.vchips&&t.vchips.length&&!t.byStarter){
+  const curV=t.grids[gIdx]?t.grids[gIdx].v:'';
+  chips=`<div class="vchips">`+t.vchips.map(v=>`<button class="vchip" data-zi="${zi}" data-ti="${ti}" data-pick="${e(v.pick||'')}" aria-pressed="${(v.pick||'')===curV}">${e(v.label)}</button>`).join('')+'</div>';
+ }
+ const g=t.grids[gIdx]||t.grids[0];
+ const party=g?g.party.map(p=>renderPoke(p,!!t.boss)).join(''):'';
+ return `<article class="trainer${t.boss?' boss':''}${t.ally?' ally':''}"><div class="who"><div class="pic">${sp}</div><p class="tclass">${e(t.class)}</p><p class="tname">${e(t.name)}</p>${badges}${chips}</div><div class="party-grid">${party}</div></article>`}
+
+function matchesSearch(z,t,w){
+ if(!w)return true;
+ if(z.zone.toLowerCase().includes(w)||t.name.toLowerCase().includes(w)||t.class.toLowerCase().includes(w))return true;
+ return t.grids.some(g=>g.party.some(p=>p.name.toLowerCase().includes(w)||(p.abil||'').toLowerCase().includes(w)||(p.nat||'').toLowerCase().includes(w)||(p.item||'').toLowerCase().includes(w)||(p.mv||[]).some(m=>m[0].toLowerCase().includes(w))))}
+
+const GYM_CAPS={
+ 'Aspertia Gym':[15,21],'Palestra di Alisopoli':[15,21],
+ 'Virbank Gym':[21,28],'Palestra di Zondopoli':[21,28],
+ 'Castelia Gym':[28,34],'Palestra di Austropoli':[28,34],
+ 'Nimbasa Gym':[34,38],'Palestra di Sciroccopoli':[34,38],
+ 'Driftveil Gym':[38,45],'Palestra di Libecciopoli':[38,45],
+ 'Mistralton Gym':[45,53],'Palestra di Ponentopoli':[45,53],
+ 'Opelucid Gym':[53,58],'Palestra di Boreduopoli':[53,58],
+ 'Humilau Gym':[58,74],'Palestra di Grecalopoli':[58,74],
+ 'Pokémon League':[74,0],'Lega Pokémon':[74,0]
+};
+
+function findChapterObj(regId,chId){
+ const nk=normCh(chId);
+ if(regId&&regId!=='all'){
+  const r=REGIONS.find(x=>x.id===regId);
+  const f=r&&(r.chapters||[]).find(c=>normCh(c.id)===nk);
+  if(f)return {r,c:f};
+ }
+ for(const r of REGIONS){
+  const f=(r.chapters||[]).find(c=>normCh(c.id)===nk);
+  if(f)return {r,c:f};
+ }
+ return null;
+}
+
+function trainerMatches(t,z,wantReg,wantCh){
+ if(wantReg!=='all'&&(t.region||t.regions||t.phase)){
+  if(!getRegions(t).includes(wantReg))return false;
+ }
+ if(wantCh==='all')return true;
+ if(t.chapter||t.chapters||t.ch){
+  return getChapters(t).map(normCh).includes(wantCh);
+ }
+ // Only split by t.phase on mixed 'pre post' Unova zones; Johto and dedicated zones (e.g. league_rematch) follow z.chapter
+ const zp=String(z.phase||'').split(/\s+/);
+ const isMixed=zp.includes('pre')&&zp.includes('post');
+ if(isMixed&&t.phase){
+  const tp=String(t.phase).split(/\s+/);
+  if(wantCh==='postleague'||wantCh==='leaguerematch')return tp.includes('post');
+  return tp.includes('pre');
+ }
+ return true;
+}
+
+function zoneCapInfo(z){
+ if(z.cap!=null)return [z.cap,z.nextCap||0];
+ const zRegs=getRegions(z),zChs=getChapters(z).map(normCh);
+ for(const rId of zRegs){
+  const r=REGIONS.find(x=>x.id===rId);
+  if(!r||!r.chapters)continue;
+  for(let i=0;i<r.chapters.length;i++){
+   const c=r.chapters[i];
+   if(c.gym&&c.gym===z.zone&&c.cap!=null){
+    const nxt=c.nextCap!=null?c.nextCap:(r.chapters[i+1]&&r.chapters[i+1].cap!=null?r.chapters[i+1].cap:0);
+    return [c.cap,nxt];
+   }
+  }
+ }
+ return GYM_CAPS[z.zone]||null;
+}
+
+function render(){
+ const chs=activeChapters();
+ chWrap.hidden=!chs.length;
+ const w=st.q.trim().toLowerCase(),wantCh=normCh(st.ch);
+ const out=[];
+ if(st.ch!=='all'&&!w){
+  const found=findChapterObj(st.reg,st.ch);
+  if(found&&found.c.cap!=null){
+   if(found.c.cap>0)out.push(`<div class="capline"><span>${UI.curCap}: Lv ${found.c.cap}</span></div>`);
+   else if(found.c.cap===0)out.push(`<div class="capline"><span>${UI.noCap}</span></div>`);
+  }
+ }
+ D.zones.forEach((z,zi)=>{
+  if(st.reg!=='all'&&!getRegions(z).includes(st.reg))return;
+  if(st.ch!=='all'){
+   const zChs=getChapters(z).map(normCh);
+   const postOk=wantCh==='postleague'&&String(z.phase||'').split(/\s+/).includes('post');
+   const trOk=z.trainers.some(t=>(t.chapter||t.chapters||t.ch)&&getChapters(t).map(normCh).includes(wantCh));
+   if(!zChs.includes(wantCh)&&!postOk&&!trOk)return;
+  }
+  const list=[];
+  z.trainers.forEach((t,ti)=>{
+   if(!trainerMatches(t,z,st.reg,wantCh))return;
+   if(!matchesSearch(z,t,w))return;
+   list.push({t,ti});
+  });
+  if(!list.length)return;
+  const reg=list.filter(x=>!x.t.boss),bosses=list.filter(x=>x.t.boss);
+  const cards=[...reg,...bosses].map(x=>renderCard(x.t,zi,x.ti)).join('');
+  const gCap=zoneCapInfo(z);
+  const capBadge=(gCap&&gCap[0]>0)?`<span class="hcap">Level Cap Lv ${gCap[0]}</span>`:'';
+  out.push(`<section class="place"><h2>${e(z.zone)}${capBadge}<small>${list.length}</small></h2><div class="tgrid">${cards}</div></section>`);
+  if(gCap&&gCap[0]>0){
+   out.push(`<div class="capline"><span>Level Cap Lv ${gCap[0]} · ${e(z.zone)}</span></div>`);
+   out.push(`<div class="capline next"><span>${gCap[1]?`${UI.newCap}: Lv ${gCap[1]}`:UI.noCap}</span></div>`);
+  }
+ });
+ document.getElementById('zones').innerHTML=out.length?out.join(''):`<p class="empty">${UI.empty}</p>`;
+}
+
+function syncBars(){
+ regBar.querySelectorAll('[data-reg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.reg===st.reg));
+ chBar.querySelectorAll('[data-ch]').forEach(b=>b.setAttribute('aria-pressed',normCh(b.dataset.ch)===normCh(st.ch)));
+ document.querySelectorAll('#starterBar [data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===st.st));
+ document.querySelectorAll('#modeBar [data-md]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.md===st.md));
+}
+
+regBar.addEventListener('click',ev=>{const b=ev.target.closest('[data-reg]');if(!b)return;st.reg=b.dataset.reg;buildChapterBar();save();syncBars();render();scrollTo(0,0)});
+chBar.addEventListener('click',ev=>{const b=ev.target.closest('[data-ch]');if(!b)return;st.ch=b.dataset.ch;save();syncBars();render();scrollTo(0,0)});
+document.getElementById('starterBar').addEventListener('click',ev=>{const b=ev.target.closest('[data-st]');if(!b)return;st.st=b.dataset.st;save();syncBars();render()});
+document.getElementById('modeBar').addEventListener('click',ev=>{const b=ev.target.closest('[data-md]');if(!b)return;st.md=b.dataset.md;save();syncBars();render()});
+let qt;document.getElementById('q').addEventListener('input',ev=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=ev.target.value;render()},120)});
+document.getElementById('zones').addEventListener('click',ev=>{
+ const b=ev.target.closest('.vchip');if(!b)return;
+ const z=D.zones[+b.dataset.zi],t=z.trainers[+b.dataset.ti],pick=b.dataset.pick;
+ const art=b.closest('.trainer');
+ art.querySelectorAll('.vchip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const g=t.grids.find(x=>x.v===pick)||t.grids[0];
+ art.querySelector('.party-grid').innerHTML=g.party.map(p=>renderPoke(p,!!t.boss)).join('');
+});
+
+buildChapterBar();syncBars();render();
+})();
+;{const tbEl=document.querySelector('.topbar'),fsEl=document.getElementById('fsticky'),fbEl=document.getElementById('ftog');
+if(tbEl&&fsEl&&fbEl){
+ const updH=()=>{const th=tbEl.offsetHeight;document.documentElement.style.setProperty('--top-h',th+'px');document.documentElement.style.setProperty('--stick-h',(th+(fsEl.hidden?0:fsEl.offsetHeight))+'px')};
+ new ResizeObserver(updH).observe(tbEl);new ResizeObserver(updH).observe(fsEl);updH();
+ fbEl.addEventListener('click',()=>{const on=fsEl.hidden;fsEl.hidden=!on;fbEl.setAttribute('aria-pressed',String(on));fbEl.textContent='Filtri '+(on?'▾':'▸');updH()});
+}}
+</script>
+</body></html>
