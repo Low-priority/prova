@@ -283,7 +283,7 @@ function buildChapterBar(){
  return chs;
 }
 
-function effLv(p){const lv=p.lv||1,dl=p.dl||0;return st.md==='easy'?Math.max(1,lv-dl):st.md==='challenge'?lv+dl:lv}
+function effLv(p,md){const m=md||st.md,lv=p.lv||1,dl=p.dl||0;return m==='easy'?Math.max(1,lv-dl):m==='challenge'?lv+dl:lv}
 
 function renderStats(p,lv){
  const bs=p.base;if(!bs||bs.length<6)return '';
@@ -304,8 +304,8 @@ function renderStats(p,lv){
   `<tr><td>EV</td>${evs.map(v=>`<td>${v}</td>`).join('')}</tr>`+
   `<tr class="tot"><td>${UI.tot}</td>${tot.map((v,i)=>{const cls=mults[i]>1?' class="natp"':mults[i]<1?' class="natm"':'';return `<td${cls}>${v}</td>`}).join('')}</tr></table>`}
 
-function renderPoke(p,isBoss){
- const lv=effLv(p);
+function renderPoke(p,isBoss,md){
+ const lv=effLv(p,md);
  const img=p.img?`<img loading="lazy" src="${IMG}${p.img[0]}" onerror="this.onerror=null;this.src='${ONLINE}${p.img[0]}'" width="${p.img[1]}" height="${p.img[2]}" alt="">`:'';
  const tys=(p.types||[]).map(t=>`<span class="type" style="--t:${C[t]}">${T[t]}</span>`).join('');
  let facts='';
@@ -476,7 +476,9 @@ document.getElementById('zones').addEventListener('click',ev=>{
  const art=b.closest('.trainer');
  art.querySelectorAll('.vchip').forEach(x=>x.setAttribute('aria-pressed',x===b));
  const g=t.grids.find(x=>x.v===pick)||t.grids[0];
- art.querySelector('.party-grid').innerHTML=g.party.map(p=>renderPoke(p,!!t.boss)).join('');
+ const vc=(t.vchips||[]).find(x=>x.pick===pick);
+ const md=vc&&vc.mode?vc.mode:st.md;
+ art.querySelector('.party-grid').innerHTML=g.party.map(p=>renderPoke(p,!!t.boss,md)).join('');
 });
 
 buildChapterBar();syncBars();render();

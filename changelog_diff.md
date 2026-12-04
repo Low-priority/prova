@@ -1,6 +1,6 @@
 # Changelog Diff: 1.0.8 → 1.0.9
 
-Generated: 2026-12-04T12:14:32.323Z
+Generated: 2026-12-04T14:44:39.322Z
 
 ## Moves (0 added, 0 modified)
 - No changes.
@@ -164,170 +164,259 @@ Generated: 2026-12-04T12:14:32.323Z
 ## Tutors & TMs (0 new tutors, 0 TM/HM changes)
 - No changes.
 
-## Wild Zones (0 added, 17 modified)
-- **Relic Passage**: encounter tables updated
-- **Clay Tunnel**: encounter tables updated
-- **Dragonspiral Tower**: encounter tables updated
-- **Dragonspiral Tower**: encounter tables updated
-- **Dragonspiral Tower**: encounter tables updated
-- **Burned Tower**: encounter tables updated
-- **Sprout Tower**: encounter tables updated
-- **Dark Cave**: encounter tables updated
-- **Ruins of Alph**: encounter tables updated
-- **Union Cave**: encounter tables updated
-- **Union Cave**: encounter tables updated
-- **Mt. Mortar**: encounter tables updated
-- **Mt. Mortar**: encounter tables updated
-- **Mt. Mortar**: encounter tables updated
-- **Victory Road (Johto)**: encounter tables updated
-- **Ice Path**: encounter tables updated
-- **Whirl Islands**: encounter tables updated
+## Wild Zones (0 added, 0 modified)
+- No changes.
 
-## Trainers (0 added, 147 modified)
-- **Route 20**: Pokémon Ranger Bret
-- **Floccesy Town**: Pokémon Trainer Alder
-- **Castelia City**: Roughneck Ricky
-- **Route 4**: Roughneck Silvester
-- **Desert Resort**: Backpacker Clara
-- **Desert Resort**: Pokémon Ranger Jaden
-- **Nimbasa City**: Team Plasma Grunt
-- **Plasma Frigate (Driftveil)**: Team Plasma Grunt
-- **Chargestone Cave**: Doctor Kit
-- **Celestial Tower**: School Kid Alberta
-- **Celestial Tower**: Pokéfan Jude
-- **Celestial Tower**: Psychic Bryce
-- **Celestial Tower**: Psychic Sarah
-- **Reversal Mountain**: Pokémon Ranger Eliza
-- **Reversal Mountain**: Doctor Derek
-- **Strange House**: Psychic Lynette
-- **Undella Town**: Pokémon Trainer Cynthia
-- **Route 14**: Gentleman Sheldon
-- **Route 14**: Battle Girl Glinda
-- **Seaside Cave**: Team Plasma Colress
-- **Village Bridge**: Baker Chris
-- **Route 11**: Pokémon Ranger Thalia
-- **Shopping Mall**: Waiter Lou
-- **Route 10**: Black Belt Corey
-- **Route 10**: Ace Trainer Cheyenne
-- **Route 10**: Veteran Karla
-- **Opelucid Gym**: Veteran Jerry
-- **Opelucid City**: Team Plasma Grunt #1
-- **Route 21**: Swimmer ♂ Harold
-- **Route 21**: Doctor Braid
-- **Humilau Gym**: Ace Trainer Melina
-- **Plasma Frigate (Route 21)**: Team Plasma Grunt #1
-- **Plasma Frigate (Route 21)**: Team Plasma Grunt #2
-- **Plasma Frigate (Route 21)**: Team Plasma Grunt #3
-- **Plasma Frigate (Route 21)**: Team Plasma Grunt #4
-- **Plasma Frigate (Route 21)**: Team Plasma Grunt #5
-- **Plasma Frigate (Giant Chasm)**: Team Plasma Grunt #1
-- **Plasma Frigate (Giant Chasm)**: Team Plasma Grunt #2
-- **Plasma Frigate (Giant Chasm)**: Team Plasma Grunt #3
-- **Plasma Frigate (Giant Chasm)**: Team Plasma Grunt #4
-- **Plasma Frigate (Giant Chasm)**: Team Plasma Grunt #3
-- **Plasma Frigate (Giant Chasm)**: Doctor Julius
-- **Giant Chasm**: Team Plasma Ghetsis
-- **Route 23**: Pokémon Ranger Steve
-- **Abundant Shrine**: Youngster Wes
-- **Victory Road**: Ace Trainer Jamie
-- **Victory Road**: Psychic Al
-- **Victory Road**: Doctor Logan
-- **Victory Road**: Ace Trainer Chandra
-- **Pokémon League**: Elite Four Shauntal
-- **Pokémon League**: Elite Four Marshal
-- **Pokémon League**: Champion Iris
-- **Pokémon League rematch**: Elite Four Shauntal
-- **Pokémon League rematch**: Champion Iris
-- **Route 15**: Pokéfan Elliot
-- **Route 15**: Backpacker Talon
-- **Pinwheel Forest: inner forest**: Youngster Nicholas
-- **Pinwheel Forest: inner forest**: Preschooler Samantha
-- **Pinwheel Forest: outer forest**: Battle Girl Lee
-- **Route 3**: Lass Shannon
-- **Route 3**: School Kid Edgar
-- **Route 3**: Preschooler Buster
-- **Wellspring Cave**: Black Belt Edward
-- **Striaton City**: Ace Trainer Dusty
-- **Striaton City**: Pokémon Trainer Chili
-- **Striaton City**: Pokémon Trainer Cress
-- **Striaton City**: Pokémon Trainer Cilan
-- **Striaton City**: ⒆⒇ Trainer Gladion
-- **Dreamyard**: School Kid William
-- **Dreamyard**: Team Skull Grunt #1
-- **Dreamyard**: Team Skull Grunt #2
-- **Dreamyard**: Team Skull Grunt #3
-- **Dreamyard**: Team Skull Grunt #2
-- **Dreamyard**: Team Skull Grunt #3
-- **Route 2**: Veteran Rayne
-- **Route 1**: Backpacker Shane
-- **Route 1**: Pokémon Ranger Audra
-- **Route 1**: Pokémon Trainer Bianca
-- **Route 17**: Swimmer ♂ Wright
-- **Route 17**: Swimmer ♂ Jeffery
-- **P2 Laboratory**: Scientist Dudley
-- **P2 Laboratory**: Aether President Lusamine
-- **Twist Mountain**: Worker Patton
-- **Twist Mountain**: Veteran Zach
-- **Twist Mountain**: Veteran Julia
-- **Twist Mountain**: Nurse Carol
-- **Clay Tunnel**: Hiker Manuel
-- **Clay Tunnel**: Worker Herman
-- **Clay Tunnel**: Worker Leo
-- **Clay Tunnel**: Worker Brand
-- **Icirrus City**: Team Plasma Shadow
-- **Icirrus City**: Team Plasma Shadow
-- **Icirrus City**: Brycen Brycen
-- **Distortion World**: Galactic Boss Cyrus
-- **Ultra Deep Sea**: Mother Beast Lusamine
-- **Olivine Lighthouse**: Sailor Kent
-- **Olivine Lighthouse**: Sailor Roberto
-- **Route 40**: Swimmer♀ Elaine
-- **Route 41**: Swimmer♂ Matthew
-- **Cianwood City**: Black Belt Lung
-- **Route 38**: Beauty Valerie
-- **Route 38**: School Kid Chad
-- **Ecruteak City**: Medium Georgina
-- **Ecruteak City**: Team Rocket Grunt
-- **Ecruteak City**: Kimono Girl Miki
-- **Ecruteak City**: Leader Morty
-- **Burned Tower**: Firebreather Richard
-- **Burned Tower**: Firebreather Ned
-- **Route 37**: Psychic Greg
-- **Route 37**: Beauty Kassandra
-- **Sprout Tower**: Elder Li
-- **Route 29**: Veteran Gerard
-- **Route 32**: Youngster Albert
-- **Route 32**: Bird Keeper Peter
-- **Union Cave**: Firebreather Bill
-- **Union Cave**: Firebreather Ray
-- **Union Cave**: Hiker Phillip
-- **Union Cave**: Hiker Leonard
-- **Union Cave**: Ace Trainer Nick
-- **Route 35**: Picnicker Kim
-- **Route 35**: Harlequin Irwin
-- **Goldenrod City**: Lass Carrie
-- **Goldenrod City**: Team Flare Grunt #1
-- **Goldenrod City**: Team Flare Grunt #2
-- **Goldenrod City**: Team Flare Grunt #3
-- **Goldenrod City**: Team Flare Grunt #4
-- **Goldenrod City**: Team Flare Grunt #7
-- **Goldenrod City**: Team Flare Grunt #9
-- **Goldenrod City**: Team Flare Grunt #3
-- **Goldenrod City**: Scientist Orson
-- **Goldenrod City**: Team Flare Boss Lysandre #1
-- **Mt. Mortar**: Super Nerd Hugh
-- **Mt. Mortar**: Black Belt Kiyo
-- **Lake of Rage**: Ace Trainer Lois
-- **Mahogany Town**: Boarder Gerardo
-- **Mahogany Town**: Team Flare Grunt #1
-- **Mahogany Town**: Team Flare Grunt #2
-- **Mahogany Town**: Team Flare Grunt #3
-- **Mahogany Town**: Team Flare Grunt #4
-- **Route 44**: Ace Trainer Cybil
-- **Blackthorn City**: Team Rocket Grunt
-- **Blackthorn City**: Ace Trainer Paulo
-- **Blackthorn City**: Ace Trainer Cody
-- **Dragon's Den**: Twins Clea & Gil
-- **Route 45**: Hiker Erik
-- **Route 27**: Ace Trainer Megan
-- **Route 27**: Psychic Eli
+## Trainers (0 added, 131 modified)
+- **Route 20**: Pokémon Ranger Bret (moves)
+- **Floccesy Town**: Pokémon Trainer Alder (abilities)
+- **Castelia City**: Roughneck Ricky (moves)
+- **Route 4**: Roughneck Silvester (moves)
+- **Desert Resort**: Backpacker Clara (moves)
+- **Desert Resort**: Pokémon Ranger Jaden (moves)
+- **Driftveil City**: Pokémon Trainer Rival (Grid #2: moves | Grid #3: moves)
+- **Chargestone Cave**: Doctor Kit (moves)
+- **Celestial Tower**: School Kid Alberta (moves)
+- **Celestial Tower**: Pokéfan Jude (moves)
+- **Celestial Tower**: Psychic Bryce (moves)
+- **Celestial Tower**: Psychic Sarah (moves)
+- **Reversal Mountain**: Pokémon Ranger Eliza (moves)
+- **Reversal Mountain**: Doctor Derek (moves)
+- **Strange House**: Psychic Lynette (moves)
+- **Undella Town**: Pokémon Trainer Rival (Version 1: moves | Version 2: moves | Version 3: moves | Version 5: moves | Version 6: moves)
+- **Undella Town**: Pokémon Trainer Cynthia (moves)
+- **Route 14**: Gentleman Sheldon (moves)
+- **Route 14**: Battle Girl Glinda (moves)
+- **Seaside Cave**: Team Plasma Colress (items)
+- **Village Bridge**: Baker Chris (moves)
+- **Route 11**: Pokémon Ranger Thalia (items, moves)
+- **Shopping Mall**: Waiter Lou (moves)
+- **Route 10**: Black Belt Corey (moves)
+- **Route 10**: Ace Trainer Cheyenne (moves)
+- **Route 10**: Veteran Karla (moves)
+- **Opelucid Gym**: Veteran Jerry (moves)
+- **Opelucid Gym**: Leader Drayden (Challenge Mode: IV/EV)
+- **Opelucid City**: Team Plasma Grunt #1 (moves)
+- **Route 21**: Swimmer ♂ Harold (moves)
+- **Route 21**: Doctor Braid (moves)
+- **Humilau Gym**: Ace Trainer Melina (moves)
+- **Plasma Frigate (Giant Chasm)**: Team Plasma Grunt #3 (moves)
+- **Plasma Frigate (Giant Chasm)**: Team Plasma Grunt #3 (moves)
+- **Plasma Frigate (Giant Chasm)**: Doctor Julius (moves)
+- **Giant Chasm**: Team Plasma Ghetsis (moves)
+- **Route 23**: Pokémon Ranger Steve (moves)
+- **Abundant Shrine**: Youngster Wes (moves)
+- **Victory Road**: Ace Trainer Jamie (moves)
+- **Victory Road**: Psychic Al (moves)
+- **Victory Road**: Doctor Logan (moves)
+- **Victory Road**: Ace Trainer Chandra (moves)
+- **Victory Road**: Pokémon Trainer Rival (Grid #2: moves | Grid #3: moves)
+- **Pokémon League**: Elite Four Shauntal (Normal: moves | Challenge Mode: moves)
+- **Pokémon League**: Elite Four Marshal (Normal: items | Challenge Mode: items)
+- **Pokémon League**: Champion Iris (Normal: natures, moves | Challenge Mode: natures, moves, IV/EV)
+- **Pokémon League rematch**: Elite Four Shauntal (Normal: moves | Challenge Mode: moves)
+- **Pokémon League rematch**: Champion Iris (Normal: natures, moves | Challenge Mode: natures, moves, IV/EV)
+- **Route 15**: Pokéfan Elliot (moves)
+- **Route 15**: Backpacker Talon (moves)
+- **Pinwheel Forest: inner forest**: Youngster Nicholas (moves)
+- **Pinwheel Forest: inner forest**: Preschooler Samantha (moves)
+- **Pinwheel Forest: outer forest**: Battle Girl Lee (moves)
+- **Route 3**: Lass Shannon (moves)
+- **Route 3**: School Kid Edgar (moves)
+- **Route 3**: Preschooler Buster (moves)
+- **Wellspring Cave**: Black Belt Edward (moves)
+- **Striaton City**: Ace Trainer Dusty (moves)
+- **Striaton City**: Pokémon Trainer Chili (moves)
+- **Striaton City**: Pokémon Trainer Cress (abilities, moves)
+- **Striaton City**: Pokémon Trainer Cilan (items, moves)
+- **Striaton City**: ⒆⒇ Trainer Gladion (items, moves)
+- **Dreamyard**: School Kid William (moves)
+- **Dreamyard**: Team Skull Grunt #2 (moves)
+- **Dreamyard**: Team Skull Grunt #3 (moves)
+- **Dreamyard**: Team Skull Grunt #2 (moves)
+- **Dreamyard**: Team Skull Grunt #3 (moves)
+- **Route 2**: Veteran Rayne (moves)
+- **Route 1**: Backpacker Shane (moves)
+- **Route 1**: Pokémon Ranger Audra (moves)
+- **Route 1**: Pokémon Trainer Bianca (Simisear: items, moves | Simipour: items, moves | Simisage: items, moves)
+- **Route 17**: Swimmer ♂ Wright (moves)
+- **Route 17**: Swimmer ♂ Jeffery (moves)
+- **P2 Laboratory**: Scientist Dudley (items, moves)
+- **P2 Laboratory**: Aether President Lusamine (moves)
+- **Twist Mountain**: Worker Patton (moves)
+- **Twist Mountain**: Veteran Zach (moves)
+- **Twist Mountain**: Veteran Julia (moves)
+- **Twist Mountain**: Nurse Carol (moves)
+- **Clay Tunnel**: Hiker Manuel (abilities, items)
+- **Clay Tunnel**: Worker Herman (abilities)
+- **Clay Tunnel**: Worker Leo (abilities, items)
+- **Clay Tunnel**: Worker Brand (abilities, items)
+- **Icirrus City**: Brycen Brycen (moves)
+- **Distortion World**: Galactic Boss Cyrus (abilities, items)
+- **Ultra Deep Sea**: Mother Beast Lusamine (moves)
+- **Olivine Lighthouse**: Sailor Kent (moves)
+- **Olivine Lighthouse**: Sailor Roberto (moves)
+- **Route 40**: Swimmer♀ Elaine (moves)
+- **Route 41**: Swimmer♂ Matthew (moves)
+- **Cianwood City**: Black Belt Lung (moves)
+- **Route 38**: Beauty Valerie (moves)
+- **Route 38**: School Kid Chad (moves)
+- **Ecruteak City**: Medium Georgina (moves)
+- **Ecruteak City**: Kimono Girl Miki (moves)
+- **Ecruteak City**: Leader Morty (items)
+- **Burned Tower**: Firebreather Richard (moves)
+- **Burned Tower**: Firebreather Ned (moves)
+- **Route 37**: Psychic Greg (moves)
+- **Route 37**: Beauty Kassandra (moves)
+- **Sprout Tower**: Elder Li (moves)
+- **Route 29**: Veteran Gerard (moves)
+- **Route 32**: Youngster Albert (moves)
+- **Route 32**: Bird Keeper Peter (moves)
+- **Union Cave**: Firebreather Bill (moves)
+- **Union Cave**: Firebreather Ray (moves)
+- **Union Cave**: Hiker Phillip (moves)
+- **Union Cave**: Hiker Leonard (moves)
+- **Union Cave**: Ace Trainer Nick (moves)
+- **Route 35**: Picnicker Kim (moves)
+- **Route 35**: Harlequin Irwin (moves)
+- **Goldenrod City**: Lass Carrie (moves)
+- **Goldenrod City**: Team Flare Grunt #1 (moves)
+- **Goldenrod City**: Team Flare Grunt #7 (moves)
+- **Goldenrod City**: Team Flare Grunt #9 (moves)
+- **Goldenrod City**: Team Flare Grunt #3 (moves)
+- **Goldenrod City**: Scientist Orson (moves)
+- **Goldenrod City**: Team Flare Boss Lysandre #1 (moves)
+- **Mt. Mortar**: Super Nerd Hugh (moves)
+- **Mt. Mortar**: Black Belt Kiyo (moves)
+- **Lake of Rage**: Ace Trainer Lois (moves)
+- **Mahogany Town**: Boarder Gerardo (moves)
+- **Mahogany Town**: Team Flare Grunt #4 (moves)
+- **Route 44**: Ace Trainer Cybil (moves)
+- **Blackthorn City**: Team Rocket Grunt (moves)
+- **Blackthorn City**: Ace Trainer Paulo (moves)
+- **Blackthorn City**: Ace Trainer Cody (moves)
+- **Dragon's Den**: Twins Clea & Gil (moves)
+- **Route 45**: Hiker Erik (moves)
+- **Route 27**: Ace Trainer Megan (moves)
+- **Route 27**: Psychic Eli (moves)
+
+## Battle Venues (119 trainer pools/cards updated)
+- **Royal Unova** (main): Clerk ♂ Chaz
+- **Royal Unova** (main): Ace Trainer Henry
+- **Royal Unova** (main): Youngster Abe
+- **Royal Unova** (main): Gentleman Robert
+- **Royal Unova** (main): Socialite Cassandra
+- **Big Stadium** (main): Infielder Todd
+- **Big Stadium** (main): Infielder Alex
+- **Big Stadium** (main): Infielder Connor
+- **Big Stadium** (main): Striker Tony
+- **Big Stadium** (main): Linebacker Dan
+- **Big Stadium** (main): Linebacker Bob
+- **Big Stadium** (main): Backers Cam & Abby
+- **Small Court** (main): Hoopster John
+- **Pokémon World Tournament** (3): Leader Misty
+- **Pokémon World Tournament** (5): Leader Roxanne
+- **Pokémon World Tournament** (5): Leader Norman
+- **Pokémon World Tournament** (6): Leader Roark
+- **Pokémon World Tournament** (7): Leader Misty
+- **Pokémon World Tournament** (7): Leader Roxanne
+- **Pokémon World Tournament** (7): Leader Norman
+- **Pokémon World Tournament** (8): Champion Lance
+- **Pokémon World Tournament** (8): Champion Wallace
+- **Pokémon World Tournament** (8): Champion Leon
+- **Pokémon World Tournament** (9): Leader Grant
+- **Pokémon World Tournament** (9): Leader Ramos
+- **Pokémon World Tournament** (9): Leader Wulfric
+- **Pokémon World Tournament** (11): ⒆⒇ Trainer Lyra
+- **Pokémon World Tournament** (12): ⒆⒇ Trainer Shauna
+- **Pokémon World Tournament** (12): ⒆⒇ Trainer Hop
+- **Pokémon World Tournament** (12): ⒆⒇ Trainer Arven
+- **Pokémon World Tournament** (13): Aqua Leader Archie
+- **Pokémon World Tournament** (13): Magma Leader Maxie
+- **Pokémon World Tournament** (13): Galactic Boss Cyrus
+- **Pokémon World Tournament** (13): Champion Ghetsis
+- **Pokémon World Tournament** (13): Team Flare Boss Lysandre
+- **Pokémon World Tournament** (13): Aether President Lusamine
+- **Pokémon World Tournament** (13): ⒆⒇ Wielder Volo
+- **Pokémon World Tournament** (14): Professor Oak
+- **Pokémon World Tournament** (14): Professor Elm
+- **Pokémon World Tournament** (14): Professor Sada
+- **Pokémon World Tournament** (14): Professor Turo
+- **Battle Subway** (1): Youngster / Lass / School Kid ... 50 trainers
+- **Battle Subway** (1): Hiker 2 trainers
+- **Battle Subway** (1): Parasol Lady / Roughneck / Biker ... 16 trainers
+- **Battle Subway** (2): Preschooler / Backpacker / Waiter ... 20 trainers
+- **Battle Subway** (2): Hiker 2 trainers
+- **Battle Subway** (2): Parasol Lady / Roughneck / Biker ... 16 trainers
+- **Battle Subway** (3): Hiker 2 trainers
+- **Battle Subway** (3): Parasol Lady / Roughneck / Biker ... 16 trainers
+- **Battle Subway** (3): Janitor / Depot Agent / Clerk ♂ ... 20 trainers
+- **Battle Subway** (4): Youngster / Lass / School Kid ... 37 trainers
+- **Battle Subway** (4): Hiker / Worker 4 trainers
+- **Battle Subway** (4): Roughneck 3 trainers
+- **Battle Subway** (4): Nursery Aide Hazel
+- **Battle Subway** (4): Cyclist / Clerk ♂ / Clerk ♀ 8 trainers
+- **Battle Subway** (4): Policeman 2 trainers
+- **Battle Subway** (5): Roughneck 3 trainers
+- **Battle Subway** (5): Baker / Harlequin / Maid 9 trainers
+- **Battle Subway** (5): Nursery Aide Hazel
+- **Battle Subway** (5): Worker 2 trainers
+- **Battle Subway** (5): Cyclist / Clerk ♂ / Clerk ♀ 8 trainers
+- **Battle Subway** (5): Policeman 2 trainers
+- **Battle Subway** (5): Janitor / Depot Agent / Doctor ... 18 trainers
+- **Battle Subway** (5): Pilot 2 trainers
+- **Battle Subway** (6): Nursery Aide Hazel
+- **Battle Subway** (6): Worker 2 trainers
+- **Battle Subway** (6): Cyclist / Clerk ♂ / Clerk ♀ 8 trainers
+- **Battle Subway** (6): Policeman 2 trainers
+- **Battle Subway** (6): Janitor / Depot Agent / Doctor ... 20 trainers
+- **Battle Subway** (6): Pilot 2 trainers
+- **Battle Subway** (6): Scientist 6 trainers
+- **Battle Subway** (6): Black Belt / Battle Girl 6 trainers
+- **Battle Subway** (7): Janitor / Depot Agent / Doctor ... 20 trainers
+- **Battle Subway** (7): Pilot 2 trainers
+- **Battle Subway** (7): Scientist 6 trainers
+- **Battle Subway** (7): Black Belt / Battle Girl 6 trainers
+- **Battle Subway** (7): Pokémon Ranger 6 trainers
+- **Battle Subway** (8): Clerk ♂ 2 trainers
+- **Battle Subway** (8): Scientist 6 trainers
+- **Battle Subway** (8): Black Belt / Battle Girl 6 trainers
+- **Battle Subway** (8): Pokémon Ranger 6 trainers
+- **Battle Subway** (8): Backpacker / Waiter / Waitress ... 24 trainers
+- **Battle Subway** (8): Hiker / Worker 4 trainers
+- **Battle Subway** (8): Parasol Lady 2 trainers
+- **Battle Subway** (8): Roughneck 2 trainers
+- **Battle Subway** (8): Harlequin 2 trainers
+- **Battle Subway** (8): Artist 2 trainers
+- **Battle Subway** (8): Nursery Aide 2 trainers
+- **Battle Subway** (8): Gentleman / Socialite 4 trainers
+- **Battle Subway** (8): Pilot 2 trainers
+- **Battle Subway** (10): Pokémon Trainer Bianca
+- **Battle Subway** (10): ⒆⒇ Trainer Lyra
+- **Black City** (1): Psychic / Scientist 10 trainers
+- **Black City** (1): School Kid / Waiter / Waitress 10 trainers
+- **Black City** (1): Youngster / Lass / Backpacker 10 trainers
+- **Black City** (2): Youngster / Lass / Backpacker 10 trainers
+- **Black City** (3): School Kid / Waiter / Waitress 20 trainers
+- **Black City** (5): Psychic / Scientist 20 trainers
+- **Black City** (5): School Kid / Waiter / Waitress 20 trainers
+- **Black City** (5): Gentleman / Socialite 8 trainers
+- **Black City** (6): Psychic / Scientist 20 trainers
+- **Black City** (6): Gentleman / Socialite 8 trainers
+- **White Forest** (1): Roughneck / Hiker / Worker ... 12 trainers
+- **White Forest** (2): Pokéfan / Baker / Nursery Aide ... 12 trainers
+- **White Forest** (2): Black Belt / Battle Girl 6 trainers
+- **White Forest** (3): Pokéfan / Baker / Nursery Aide ... 24 trainers
+- **White Forest** (3): Roughneck / Hiker / Worker ... 24 trainers
+- **White Forest** (3): Pokémon Breeder 6 trainers
+- **White Forest** (4): Pokéfan / Baker / Nursery Aide ... 24 trainers
+- **White Forest** (4): Black Belt / Battle Girl 12 trainers
+- **White Forest** (4): Pokémon Breeder 6 trainers
+- **White Forest** (5): Pokéfan / Baker / Nursery Aide ... 23 trainers
+- **White Forest** (5): Backpacker / Roughneck / Hiker ... 25 trainers
+- **White Forest** (5): Black Belt / Battle Girl 12 trainers
+- **White Forest** (5): Pokémon Breeder 8 trainers
+- **White Forest** (6): Pokéfan / Baker / Nursery Aide ... 24 trainers
+- **White Forest** (6): Roughneck / Hiker / Worker ... 24 trainers
+- **White Forest** (6): Pokémon Breeder 8 trainers
+- **White Forest** (7): Nurse 10 trainers
