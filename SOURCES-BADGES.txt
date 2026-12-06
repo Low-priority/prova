@@ -1,0 +1,18 @@
+Sprites Pokémon Global Link (Unys) et Pokémon HeartGold/SoulSilver (Johto), archivés par Bulbagarden. Images appartenant à leurs ayants droit.
+
+u0.png : https://archives.bulbagarden.net/media/upload/8/85/Basic_Badge.png
+u1.png : https://archives.bulbagarden.net/media/upload/3/3e/Toxic_Badge.png
+u2.png : https://archives.bulbagarden.net/media/upload/8/8a/Insect_Badge.png
+u3.png : https://archives.bulbagarden.net/media/upload/5/5b/Bolt_Badge.png
+u4.png : https://archives.bulbagarden.net/media/upload/2/29/Quake_Badge.png
+u5.png : https://archives.bulbagarden.net/media/upload/9/9c/Jet_Badge.png
+u6.png : https://archives.bulbagarden.net/media/upload/c/c0/Legend_Badge.png
+u7.png : https://archives.bulbagarden.net/media/upload/0/00/Wave_Badge.png
+j0.png : https://archives.bulbagarden.net/media/upload/3/3a/HGSS_Zephyr_Badge.png
+j1.png : https://archives.bulbagarden.net/media/upload/2/27/HGSS_Hive_Badge.png
+j2.png : https://archives.bulbagarden.net/media/upload/4/4c/HGSS_Plain_Badge.png
+j3.png : https://archives.bulbagarden.net/media/upload/8/8b/HGSS_Fog_Badge.png
+j4.png : https://archives.bulbagarden.net/media/upload/d/d6/HGSS_Storm_Badge.png
+j5.png : https://archives.bulbagarden.net/media/upload/6/6b/HGSS_Mineral_Badge.png
+j6.png : https://archives.bulbagarden.net/media/upload/2/20/HGSS_Glacier_Badge.png
+j7.png : https://archives.bulbagarden.net/media/upload/6/69/HGSS_Rising_Badge.png
